@@ -1,6 +1,6 @@
 # مطعم العريشة — منيو سفري أونلاين
 
-Live: https://alareesharestaurant.com
+Live: https://areesharestaurant.com
 
 Single-page delivery menu with cart and WhatsApp ordering (orders go to 07811144842).
 
