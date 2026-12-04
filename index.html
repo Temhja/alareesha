@@ -1,725 +1,435 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" xmlns:xlink="http://www.w3.org/1999/xlink">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مطعم العريشة | Al-Areesha Restaurant</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Cairo:wght@300;400;600;700;800;900&family=Scheherazade+New:wght@400;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم العريشة — منيو سفري | دجاج تنور عراقي من ١٩٨٢</title>
+<meta name="description" content="اطلب أونلاين من مطعم العريشة، الأعظمية بغداد: دجاج تنور عراقي، قوزي، مشاوي فحم، مسكوف وكبة موصلية. توصيل لكل بغداد والطلب عبر واتساب.">
+<link rel="canonical" href="https://alareesharestaurant.com/">
+<meta name="theme-color" content="#120d0a">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_IQ">
+<meta property="og:site_name" content="مطعم العريشة">
+<meta property="og:title" content="مطعم العريشة — التنور ما يبرد">
+<meta property="og:description" content="دجاج تنور عراقي، قوزي ومشاوي من ١٩٨٢. اطلب أونلاين، توصيل لكل بغداد.">
+<meta property="og:url" content="https://alareesharestaurant.com/">
+<meta property="og:image" content="https://alareesharestaurant.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"مطعم العريشة","alternateName":"Al-Areesha Restaurant","url":"https://alareesharestaurant.com/","telephone":"+9647811144842","servesCuisine":"Iraqi","foundingDate":"1982","priceRange":"$$","image":"https://alareesharestaurant.com/img/og.jpg","address":{"@type":"PostalAddress","streetAddress":"الأعظمية، نزلة جسر الأئمة، مقابل جامع الإمام أبو حنيفة النعمان","addressLocality":"بغداد","addressCountry":"IQ"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: bold modern street-food look — near-black + tanoor fire, giant Lalezar display type, ticker, spinning stamp, photo tiles, reveal-on-scroll. */
+:root{--ink:#120d0a;--ink2:#1e1611;--fire:#ff4a17;--ember:#ffb21e;--cream:#fff4e3;--paper:#fff4e3;--card:#ffffff;--text:#120d0a;--muted:#6f6158;--line:rgba(18,13,10,.1);--wa:#1faa59}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#120d0a;--card:#1e1611;--text:#fff4e3;--muted:#b9a897;--line:rgba(255,244,227,.12)}}
+:root[data-theme="dark"]{--paper:#120d0a;--card:#1e1611;--text:#fff4e3;--muted:#b9a897;--line:rgba(255,244,227,.12)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--ink);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:100px}
+img{display:block;max-width:100%}button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}
+.disp{font-family:'Lalezar',system-ui,sans-serif;font-weight:400;letter-spacing:0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
-<!-- LOADER -->
-<div id="loader">
-  <div class="loader-inner">
-    <div class="loader-flame">🔥</div>
-    <div class="loader-brand">العريشة</div>
-    <div class="loader-sub">Al-Areesha Restaurant</div>
-    <div class="loader-bar"><div class="loader-fill"></div></div>
-  </div>
-</div>
-
-<!-- HEADER -->
-<header id="header">
-  <div class="header-line"></div>
-  <div class="header-content">
-    <div class="logo">
-      <div class="logo-img-wrap">
-        <img src="images/logo.png" alt="العريشة" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="logo-fallback">🔥</div>
-      </div>
-      <div class="logo-text">
-        <span class="logo-ar">العريشة</span>
-        <span class="logo-en">Al-Areesha · Since 1982</span>
-      </div>
-    </div>
-    <nav class="desktop-nav">
-      <a href="#menu">القائمة</a>
-      <a href="#about">عن المطعم</a>
-      <a href="#contact">تواصل معنا</a>
-    </nav>
-    <div class="header-actions">
-      <button class="lang-btn" id="langBtn">EN</button>
-      <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
-        <span class="cart-icon">🛒</span>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-    </div>
+<style>
+.top{position:sticky;top:0;z-index:40;background:rgba(18,13,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,244,227,.08)}
+.top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.top img{height:40px}
+.cartpill{display:flex;align-items:center;gap:8px;background:var(--fire);color:#fff;border:0;border-radius:999px;padding:9px 16px 9px 10px;font-weight:700;font-size:14px;transition:transform .2s}
+.cartpill .n{background:#fff;color:var(--fire);min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font-size:13px;font-weight:700;padding:0 6px}
+.cartpill.bump{animation:bump .45s}
+@keyframes bump{30%{transform:scale(1.15)}60%{transform:scale(.95)}}
+.cartpill svg{width:18px;height:18px}
+</style>
+<header class="top">
+  <div class="top-in">
+    <a href="#home" aria-label="مطعم العريشة"><img src="img/logo_cream.png" alt="مطعم العريشة"></a>
+    <button class="cartpill" id="cartPill" onclick="openCart()" aria-label="السلة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+      السلة <span class="n" id="topCount">0</span>
+    </button>
   </div>
 </header>
 
-<!-- ═══════════════════════════════════
-     HERO — Glass box over background image
-═══════════════════════════════════ -->
-<section id="hero">
-  <!-- Background image — place hero-bg.jpg in /images/ folder -->
-  <div class="hero-bg-img" style="background-image: url('images/hero-bg.jpg')"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-particles" id="heroParticles"></div>
-
-  <div class="hero-glass-box">
-    <div class="hero-badge">
-      <span class="badge-dot"></span>
-      منذ ١٩٨٢ &nbsp;·&nbsp; Since 1982
-    </div>
-    <div class="hero-logo-text">
-      <span class="hero-sub-ar">مطعم وتجهيزات</span>
-      <h1 class="hero-brand">العريشة</h1>
-      <span class="hero-sub-en">AL-AREESHA RESTAURANT</span>
-    </div>
-    <div class="hero-divider">
-      <span class="divider-line"></span>
-      <span class="divider-icon">🔥</span>
-      <span class="divider-line"></span>
-    </div>
-    <p class="hero-tagline">دجاج تنور أصيل · مشويات عراقية · أطباق شرقية فاخرة</p>
-    <p class="hero-tagline-en">Authentic Tanoor Chicken · Iraqi Grills · Eastern Cuisine</p>
-    <div class="hero-btns">
-      <a href="#menu" class="btn-primary">
-        <span class="btn-icon">🍽️</span> اطلب الآن <span class="btn-en-small">Order Now</span>
-      </a>
-      <a href="tel:+9647811144842" class="btn-glass">
-        <span>📞</span> اتصل بنا
-      </a>
-    </div>
-    <div class="hero-chips">
-      <div class="hero-chip">
-        <span>📍</span>
-        <span>الأعظمية · مقابل جامع أبو حنيفة النعمان</span>
-      </div>
-      <div class="hero-chip">
-        <span>⏰</span>
-        <span>٨ص – ١٢م يومياً</span>
+<style>
+.hero{position:relative;color:var(--cream);overflow:hidden;background:radial-gradient(120% 70% at 80% 0%,#3a1408 0%,var(--ink) 60%)}
+.hero-in{max-width:1080px;margin:0 auto;padding:34px 18px 46px;display:grid;gap:26px;align-items:center}
+@media(min-width:860px){.hero-in{grid-template-columns:1.1fr .9fr;padding:70px 18px 80px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ember);border:1px solid rgba(255,178,30,.35);border-radius:999px;padding:6px 14px;margin-bottom:16px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--fire);box-shadow:0 0 0 4px rgba(255,74,23,.25);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,74,23,0)}}
+.hero h1{font-size:clamp(64px,19vw,150px);line-height:.88;margin-bottom:18px}
+.hero h1 .f{color:var(--fire);display:block;text-shadow:0 0 40px rgba(255,74,23,.35)}
+.hero h1 .s{display:block;font-size:.52em;color:var(--cream);margin-top:6px}
+.hero p{font-size:clamp(16px,4vw,19px);line-height:1.8;color:rgba(255,244,227,.78);max-width:460px;margin-bottom:24px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:16px 26px;font-weight:700;font-size:16.5px;transition:transform .2s,box-shadow .2s}
+.b:hover{transform:translateY(-2px)}.b:active{transform:scale(.97)}
+.b-fire{background:var(--fire);color:#fff;box-shadow:0 14px 34px rgba(255,74,23,.4)}
+.b-line{background:transparent;color:var(--cream);border:1.5px solid rgba(255,244,227,.3)}
+.b svg{width:18px;height:18px}
+.shot{position:relative;justify-self:center;width:min(100%,440px)}
+.shot .ph{border-radius:32px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.55);border:6px solid var(--cream);aspect-ratio:4/5}
+.shot .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.stamp{position:absolute;top:-26px;left:-14px;width:122px;height:122px;background:var(--ember);border-radius:50%;display:grid;place-items:center;color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(10deg)}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.stamp .st{display:flex;flex-direction:column;align-items:center;line-height:1}.stamp b{font-family:'Lalezar';font-size:40px;font-weight:400;direction:ltr}.stamp small{font-size:14px;font-weight:700;margin-top:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.price-tag{position:absolute;bottom:22px;right:-10px;background:var(--fire);color:#fff;border-radius:18px;padding:10px 16px;transform:rotate(5deg);box-shadow:0 14px 28px rgba(0,0,0,.4)}
+.price-tag small{display:block;font-size:12px;font-weight:600;opacity:.9}
+.price-tag strong{font-family:'Lalezar';font-size:26px;font-weight:400;line-height:1.1}
+</style>
+<section class="hero" id="home">
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow rv"><i></i>بغداد · من ١٩٨٢ · توصيل واستلام</div>
+      <h1 class="disp rv"><span class="f">التنور</span>ما يبرد.<span class="s">من ١٩٨٢ لهسه</span></h1>
+      <p class="rv">أول دجاج تنور عراقي ببغداد. قوزي، مشاوي فحم، مسكوف وكبة موصلية. اختار، وإحنا نوصّلها حارة.</p>
+      <div class="ctas rv">
+        <a class="b b-fire" href="#menu">اطلب هسه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <a class="b b-line" href="#pick">شنو بخاطرك؟</a>
       </div>
     </div>
-  </div>
-
-  <div class="hero-scroll">
-    <div class="scroll-dot"></div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════
-     ORDER MODE SELECTOR
-═══════════════════════════════════ -->
-<section id="mode-selector">
-  <div class="mode-wrap">
-    <p class="mode-label">كيف تريد طلبك؟ <span>How would you like to order?</span></p>
-    <div class="mode-cards">
-      <div class="mode-card active" data-mode="delivery" onclick="setMode('delivery')">
-        <div class="mode-ico">🛵</div>
-        <div class="mode-name">توصيل</div>
-        <div class="mode-en">Delivery</div>
+    <div class="shot rv">
+      <div class="ph"><img src="img/chicken_tray.jpg" alt="دجاجة تنور كاملة على تمن"></div>
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#120d0a" stroke-width="2" stroke-dasharray="4 5"/></svg>
+        <span class="st"><b>#1</b><small>ببغداد</small></span>
       </div>
-      <div class="mode-card" data-mode="dine" onclick="setMode('dine')">
-        <div class="mode-ico">🪑</div>
-        <div class="mode-name">داخل المطعم</div>
-        <div class="mode-en">Dine In</div>
-      </div>
-      <div class="mode-card" data-mode="pickup" onclick="setMode('pickup')">
-        <div class="mode-ico">🏠</div>
-        <div class="mode-name">استلام</div>
-        <div class="mode-en">Pickup</div>
-      </div>
+      <div class="price-tag"><small>دجاجة كاملة</small><strong>18,000 د.ع</strong></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     MENU
-═══════════════════════════════════ -->
-<section id="menu">
-  <div class="menu-head">
-    <div class="section-ornament">
-      <span></span><span class="orn-icon">🍽️</span><span></span>
-    </div>
-    <h2 class="section-title-ar">قائمة الطعام</h2>
-    <p class="section-title-en">Our Menu</p>
-  </div>
+<style>
+.tickwrap{overflow:hidden;padding:10px 0;margin:-16px 0 -10px;position:relative;z-index:3}
+.ticker{background:var(--fire);color:var(--ink);overflow:hidden;white-space:nowrap;border-block:3px solid var(--ink);transform:rotate(-1.2deg) scale(1.03);margin:-6px 0 0;position:relative;z-index:3}
+.ticker-in{display:inline-flex;animation:tick 26s linear infinite;padding:12px 0}
+.ticker span{font-family:'Lalezar';font-size:26px;padding:0 18px;display:inline-flex;align-items:center;gap:18px}
+.ticker span::after{content:"✦";font-size:18px}
+@keyframes tick{to{transform:translateX(50%)}}
+</style>
+<div class="tickwrap" aria-hidden="true"><div class="ticker"><div class="ticker-in" id="ticker"></div></div></div>
 
-  <!-- TABS -->
-  <div class="tabs-bar" id="tabsBar">
-    <div class="tabs-inner">
-      <button class="tab active" data-cat="breakfast" onclick="showCat('breakfast')">
-        <span class="ti">🍳</span><span class="ta">ريوكات</span>
-      </button>
-      <button class="tab" data-cat="grills" onclick="showCat('grills')">
-        <span class="ti">🔥</span><span class="ta">مشويات عراقية</span>
-      </button>
-      <button class="tab" data-cat="grill-corner" onclick="showCat('grill-corner')">
-        <span class="ti">🍗</span><span class="ta">ركن المشويات</span>
-      </button>
-      <button class="tab" data-cat="lunch" onclick="showCat('lunch')">
-        <span class="ti">🍖</span><span class="ta">غداء وعشاء</span>
-      </button>
-      <button class="tab" data-cat="eastern" onclick="showCat('eastern')">
-        <span class="ti">🐑</span><span class="ta">الأطباق الشرقية</span>
-      </button>
-      <button class="tab" data-cat="fish" onclick="showCat('fish')">
-        <span class="ti">🐟</span><span class="ta">الأسماك</span>
-      </button>
-      <button class="tab" data-cat="fast" onclick="showCat('fast')">
-        <span class="ti">🍔</span><span class="ta">أكلات سريعة</span>
-      </button>
-      <button class="tab" data-cat="salads" onclick="showCat('salads')">
-        <span class="ti">🥗</span><span class="ta">السلطات</span>
-      </button>
-      <button class="tab" data-cat="coffee" onclick="showCat('coffee')">
-        <span class="ti">☕</span><span class="ta">قهوة ومشروبات</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="menu-body">
-
-    <!-- ───── BREAKFAST ───── -->
-    <div class="cat-panel active" id="cat-breakfast">
-      <div class="cat-banner" style="background-image:url('images/cat-breakfast.jpg')">
-        <div class="cat-banner-overlay"></div>
-        <div class="cat-banner-text">
-          <h3>ريوكات</h3><span>Breakfast</span>
-        </div>
-      </div>
-
-      <!-- Special set offer -->
-      <div class="offer-card">
-        <div class="offer-card-left">
-          <div class="offer-img-wrap">
-            <img src="images/item-breakfast-set.jpg" alt="سيت منيو الأفطار" onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>🍳</div>'">
-          </div>
-        </div>
-        <div class="offer-card-right">
-          <span class="offer-badge">🌟 عرض خاص · Special Set</span>
-          <h4>سيت منيو الأفطار</h4>
-          <p class="offer-sub">(٣ – ٤ أشخاص · 3-4 persons)</p>
-          <div class="offer-chips">
-            <span>مخلمة</span><span>باسطرمة بالبيض</span><span>جلفراي</span>
-            <span>كباب عروك بالبيض</span><span>بيض مقلي</span>
-            <span>جبن</span><span>مربى</span><span>كاهي</span><span>قيمر</span>
-            <span>جاي</span><span>خبز</span><span>سلطة</span>
-          </div>
-          <div class="offer-footer">
-            <div class="offer-price">29,000 <span>دينار</span></div>
-            <button class="add-main-btn" onclick="addToCart('سيت منيو الأفطار (٣-٤ أشخاص)', 29000, 'images/item-breakfast-set.jpg', '🍳')">أضف للسلة +</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="items-grid">
-        <div class="item-card" data-aos>
-          <div class="item-img-wrap">
-            <img src="images/item-mukhallama.jpg" alt="مخلمة" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥘</div>'">
-          </div>
-          <div class="item-body">
-            <h4>مخلمة</h4>
-            <p>طبق عراقي أصيل من الإفطار</p>
-            <div class="item-footer">
-              <span class="price">6,000 <small>دينار</small></span>
-              <button class="add-btn-rnd" onclick="addToCart('مخلمة',6000,'images/item-mukhallama.jpg','🥘')">+</button>
-            </div>
-          </div>
-        </div>
-        <div class="item-card" data-aos>
-          <div class="item-img-wrap">
-            <img src="images/item-bastarma.jpg" alt="باسطرمة بالبيض" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥩</div>'">
-          </div>
-          <div class="item-body">
-            <h4>باسطرمة بالبيض</h4>
-            <p>باسطرمة مع بيض مقلي</p>
-            <div class="item-footer">
-              <span class="price">6,000 <small>دينار</small></span>
-              <button class="add-btn-rnd" onclick="addToCart('باسطرمة بالبيض',6000,'images/item-bastarma.jpg','🥩')">+</button>
-            </div>
-          </div>
-        </div>
-        <div class="item-card" data-aos>
-          <div class="item-img-wrap">
-            <img src="images/item-jilfriy.jpg" alt="جلفراي" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍳</div>'">
-          </div>
-          <div class="item-body">
-            <h4>جلفراي</h4>
-            <p>طبق عراقي تقليدي</p>
-            <div class="item-footer">
-              <span class="price">6,000 <small>دينار</small></span>
-              <button class="add-btn-rnd" onclick="addToCart('جلفراي',6000,'images/item-jilfriy.jpg','🍳')">+</button>
-            </div>
-          </div>
-        </div>
-        <div class="item-card" data-aos>
-          <div class="item-img-wrap">
-            <img src="images/item-kabab-arook.jpg" alt="كباب عروك بالبيض" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥙</div>'">
-          </div>
-          <div class="item-body">
-            <h4>كباب عروك بالبيض</h4>
-            <p>كباب عروك مع بيض مقلي</p>
-            <div class="item-footer">
-              <span class="price">6,000 <small>دينار</small></span>
-              <button class="add-btn-rnd" onclick="addToCart('كباب عروك بالبيض',6000,'images/item-kabab-arook.jpg','🥙')">+</button>
-            </div>
-          </div>
-        </div>
-        <div class="item-card" data-aos>
-          <div class="item-img-wrap">
-            <img src="images/item-fried-eggs.jpg" alt="بيض مقلي" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍳</div>'">
-          </div>
-          <div class="item-body">
-            <h4>بيض مقلي</h4>
-            <p>عيون / أوملية</p>
-            <div class="item-footer">
-              <span class="price">4,000 <small>دينار</small></span>
-              <button class="add-btn-rnd" onclick="addToCart('بيض مقلي',4000,'images/item-fried-eggs.jpg','🍳')">+</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ───── IRAQI GRILLS ───── -->
-    <div class="cat-panel" id="cat-grills">
-      <div class="cat-banner" style="background-image:url('images/cat-grills.jpg')">
-        <div class="cat-banner-overlay"></div>
-        <div class="cat-banner-text"><h3>مشويات عراقية</h3><span>Iraqi Grills</span></div>
-      </div>
-      <div class="note-bar">
-        <span>🔥</span>
-        <span>تُقدم مع طبق برغل وطماطة وبصل مشوي وبطاطا مقلية · Served with bulgur, tomato, grilled onion & fries</span>
-      </div>
-      <div class="grills-table-wrap">
-        <div class="grills-thead">
-          <span>الصنف</span>
-          <span>نفر <small>(٤ شياش)</small></span>
-          <span>نص نفر <small>(٢ شياش)</small></span>
-        </div>
-        <div class="grill-row" data-aos>
-          <div class="grill-name"><img src="images/item-kabab-lamb.jpg" onerror="this.style.display='none'" class="grill-thumb"><strong>كباب لحم غنم عراقي</strong></div>
-          <div class="grill-col"><span class="gp">19,000</span><button class="add-btn-rnd" onclick="addToCart('كباب لحم غنم - نفر',19000,'images/item-kabab-lamb.jpg','🐑')">+</button></div>
-          <div class="grill-col"><span class="gp">10,000</span><button class="add-btn-rnd" onclick="addToCart('كباب لحم غنم - نص',10000,'images/item-kabab-lamb.jpg','🐑')">+</button></div>
-        </div>
-        <div class="grill-row" data-aos>
-          <div class="grill-name"><img src="images/item-kabab-chicken.jpg" onerror="this.style.display='none'" class="grill-thumb"><strong>كباب دجاج</strong></div>
-          <div class="grill-col"><span class="gp">14,000</span><button class="add-btn-rnd" onclick="addToCart('كباب دجاج - نفر',14000,'images/item-kabab-chicken.jpg','🍗')">+</button></div>
-          <div class="grill-col"><span class="gp">7,000</span><button class="add-btn-rnd" onclick="addToCart('كباب دجاج - نص',7000,'images/item-kabab-chicken.jpg','🍗')">+</button></div>
-        </div>
-        <div class="grill-row" data-aos>
-          <div class="grill-name"><img src="images/item-tika-meat.jpg" onerror="this.style.display='none'" class="grill-thumb"><strong>تكة لحم / معلاك</strong></div>
-          <div class="grill-col"><span class="gp">19,000</span><button class="add-btn-rnd" onclick="addToCart('تكة لحم/معلاك - نفر',19000,'images/item-tika-meat.jpg','🥩')">+</button></div>
-          <div class="grill-col"><span class="gp">10,000</span><button class="add-btn-rnd" onclick="addToCart('تكة لحم/معلاك - نص',10000,'images/item-tika-meat.jpg','🥩')">+</button></div>
-        </div>
-        <div class="grill-row" data-aos>
-          <div class="grill-name"><img src="images/item-tika-chicken.jpg" onerror="this.style.display='none'" class="grill-thumb"><strong>تكة دجاج</strong></div>
-          <div class="grill-col"><span class="gp">14,000</span><button class="add-btn-rnd" onclick="addToCart('تكة دجاج - نفر',14000,'images/item-tika-chicken.jpg','🍗')">+</button></div>
-          <div class="grill-col"><span class="gp">7,000</span><button class="add-btn-rnd" onclick="addToCart('تكة دجاج - نص',7000,'images/item-tika-chicken.jpg','🍗')">+</button></div>
-        </div>
-        <div class="grill-row" data-aos>
-          <div class="grill-name"><img src="images/item-wings.jpg" onerror="this.style.display='none'" class="grill-thumb"><strong>أجنحة دجاج</strong></div>
-          <div class="grill-col"><span class="gp">10,000</span><button class="add-btn-rnd" onclick="addToCart('أجنحة دجاج - نفر',10000,'images/item-wings.jpg','🍗')">+</button></div>
-          <div class="grill-col"><span class="gp">6,000</span><button class="add-btn-rnd" onclick="addToCart('أجنحة دجاج - نص',6000,'images/item-wings.jpg','🍗')">+</button></div>
-        </div>
-        <div class="grill-row" data-aos>
-          <div class="grill-name"><img src="images/item-mixed.jpg" onerror="this.style.display='none'" class="grill-thumb"><strong>نفر مشكل</strong></div>
-          <div class="grill-col"><span class="gp">18,000</span><button class="add-btn-rnd" onclick="addToCart('نفر مشكل - نفر',18000,'images/item-mixed.jpg','🔥')">+</button></div>
-          <div class="grill-col"><span class="gp">9,000</span><button class="add-btn-rnd" onclick="addToCart('نفر مشكل - نص',9000,'images/item-mixed.jpg','🔥')">+</button></div>
-        </div>
-        <div class="grill-row" data-aos>
-          <div class="grill-name"><img src="images/item-msahab.jpg" onerror="this.style.display='none'" class="grill-thumb"><strong>دجاجة مسحب مشوية</strong></div>
-          <div class="grill-col"><span class="gp">18,000</span><button class="add-btn-rnd" onclick="addToCart('دجاجة مسحب - نفر',18000,'images/item-msahab.jpg','🍗')">+</button></div>
-          <div class="grill-col"><span class="gp">9,000</span><button class="add-btn-rnd" onclick="addToCart('دجاجة مسحب - نص',9000,'images/item-msahab.jpg','🍗')">+</button></div>
-        </div>
-      </div>
-      <div class="items-grid mt2">
-        <div class="item-card featured" data-aos>
-          <div class="item-img-wrap">
-            <img src="images/item-kubba-mosul.jpg" alt="كبة موصلية" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🧆</div>'">
-            <span class="item-badge">موصلية</span>
-          </div>
-          <div class="item-body">
-            <h4>كبة موصلية مشوية على الفحم</h4>
-            <p>بلحم الغنم العراقي وبالنكهة العراقية</p>
-            <div class="dual-btns">
-              <div><small>وسط</small><span class="price">10,000</span><button class="add-btn-rnd" onclick="addToCart('كبة موصلية وسط',10000,'images/item-kubba-mosul.jpg','🧆')">+</button></div>
-              <div><small>كبيرة</small><span class="price">11,000</span><button class="add-btn-rnd" onclick="addToCart('كبة موصلية كبيرة',11000,'images/item-kubba-mosul.jpg','🧆')">+</button></div>
-            </div>
-          </div>
-        </div>
-        <div class="item-card featured" data-aos>
-          <div class="item-img-wrap">
-            <img src="images/item-arais.jpg" alt="عرايس لحم" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥙</div>'">
-          </div>
-          <div class="item-body">
-            <h4>عرايس لحم مشوية على الفحم</h4>
-            <p>خبز محشو باللحم المشوي</p>
-            <div class="item-footer">
-              <span class="price">15,000 <small>دينار</small></span>
-              <button class="add-btn-rnd" onclick="addToCart('عرايس لحم مشوية',15000,'images/item-arais.jpg','🥙')">+</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ───── GRILL CORNER ───── -->
-    <div class="cat-panel" id="cat-grill-corner">
-      <div class="cat-banner" style="background-image:url('images/cat-grill-corner.jpg')">
-        <div class="cat-banner-overlay"></div>
-        <div class="cat-banner-text"><h3>ركن المشويات</h3><span>Grill Corner</span></div>
-      </div>
-      <div class="items-grid">
-        <div class="item-card" data-aos>
-          <div class="item-img-wrap"><img src="images/item-barmeh.jpg" alt="برمه لحم" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🔥</div>'"></div>
-          <div class="item-body"><h4>برمه لحم</h4><p>قيمة الكباب ملفوفة بشرائح اللحم</p><div class="item-footer"><span class="price">9,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('برمه لحم',9000,'images/item-barmeh.jpg','🔥')">+</button></div></div>
-        </div>
-        <div class="item-card" data-aos>
-          <div class="item-img-wrap"><img src="images/item-baqlawa-meat.jpg" alt="بقلاوة لحم" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥩</div>'"></div>
-          <div class="item-body"><h4>بقلاوة لحم</h4><p>طبقات من قيمة الكباب والساج واللية</p><div class="item-footer"><span class="price">9,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('بقلاوة لحم',9000,'images/item-baqlawa-meat.jpg','🥩')">+</button></div></div>
-        </div>
-        <div class="item-card featured" data-aos>
-          <div class="item-img-wrap"><img src="images/item-msahab-full.jpg" alt="دجاج مسحب" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍗</div>'"></div>
-          <div class="item-body">
-            <h4>دجاج مسحب</h4><p>دجاج عراقي مسحب من العظم بتتبيلة العريشة</p>
-            <div class="dual-btns">
-              <div><small>كامل</small><span class="price">20,000</span><button class="add-btn-rnd" onclick="addToCart('دجاج مسحب كامل',20000,'images/item-msahab-full.jpg','🍗')">+</button></div>
-              <div><small>نص</small><span class="price">10,000</span><button class="add-btn-rnd" onclick="addToCart('دجاج مسحب نص',10000,'images/item-msahab-full.jpg','🍗')">+</button></div>
-            </div>
-          </div>
-        </div>
-        <div class="item-card featured" data-aos>
-          <div class="item-img-wrap"><img src="images/item-chicken-bone.jpg" alt="دجاج بالعظم" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍗</div>'"></div>
-          <div class="item-body">
-            <h4>دجاج بالعظم على الفحم</h4><p>دجاج مشوي بالنكهة الأصيلة</p>
-            <div class="dual-btns">
-              <div><small>كامل</small><span class="price">20,000</span><button class="add-btn-rnd" onclick="addToCart('دجاج بالعظم كامل',20000,'images/item-chicken-bone.jpg','🍗')">+</button></div>
-              <div><small>نص</small><span class="price">10,000</span><button class="add-btn-rnd" onclick="addToCart('دجاج بالعظم نص',10000,'images/item-chicken-bone.jpg','🍗')">+</button></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ───── LUNCH & DINNER ───── -->
-    <div class="cat-panel" id="cat-lunch">
-      <div class="cat-banner" style="background-image:url('images/cat-lunch.jpg')">
-        <div class="cat-banner-overlay"></div>
-        <div class="cat-banner-text"><h3>غداء وعشاء</h3><span>Lunch & Dinner · دجاج تنور العريشة منذ ١٩٨٢</span></div>
-      </div>
-      <div class="sub-section-label">🔥 دجاج بالتنور</div>
-      <div class="items-grid">
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-half-chicken.jpg" alt="نصف دجاجة" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍗</div>'"></div><div class="item-body"><h4>نصف دجاجة</h4><p>مشوية بالتنور بتتبيلة مميزة مع الخبز</p><div class="item-footer"><span class="price">10,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('نصف دجاجة',10000,'images/item-half-chicken.jpg','🍗')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-half-chicken-rice.jpg" alt="نصف دجاجة مع تمن" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍗</div>'"></div><div class="item-body"><h4>نصف دجاجة مع طبق تمن ومرق</h4><p>نصف دجاجة بالتنور مع طبق تمن ومرق</p><div class="item-footer"><span class="price">15,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('نصف دجاجة مع تمن ومرق',15000,'images/item-half-chicken-rice.jpg','🍗')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-full-chicken.jpg" alt="دجاجة كاملة" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🐓</div>'"></div><div class="item-body"><h4>دجاجة كاملة</h4><p>مشوية بالتنور بتتبيلة ونكهة مميزة مع الخبز</p><div class="item-footer"><span class="price">19,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('دجاجة كاملة',19000,'images/item-full-chicken.jpg','🐓')">+</button></div></div></div>
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-full-chicken-rice.jpg" alt="دجاجة كاملة مع صينية تمن" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🐓</div>'"><span class="item-badge">الأكثر طلباً</span></div><div class="item-body"><h4>دجاجة كاملة مع صينية تمن</h4><p>دجاجة كاملة بالتنور مع صينية تمن ومرق وخبز</p><div class="item-footer"><span class="price">29,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('دجاجة كاملة مع صينية تمن',29000,'images/item-full-chicken-rice.jpg','🐓')">+</button></div></div></div>
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-1.5-chicken.jpg" alt="دجاجة ونص" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🐓</div>'"></div><div class="item-body"><h4>دجاجة ونص مع صينية تمن</h4><p>بنكهة التدخين الطبيعي مع صينية تمن والمرق</p><div class="item-footer"><span class="price">44,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('دجاجة ونص مع صينية تمن',44000,'images/item-1.5-chicken.jpg','🐓')">+</button></div></div></div>
-      </div>
-      <div class="sub-section-label">🍃 دولمة</div>
-      <div class="items-grid">
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-dolma.jpg" alt="وجبة دولمة" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍃</div>'"></div><div class="item-body"><h4>وجبة دولمة</h4><p>دولمة بغدادية بلحم الغنم العراقي المنزوم</p><div class="item-footer"><span class="price">16,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('وجبة دولمة',16000,'images/item-dolma.jpg','🍃')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-dolma-family.jpg" alt="جدر دولمة عائلي" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍃</div>'"></div><div class="item-body"><h4>جدر دولمة عائلي</h4><p>دولمة بغدادية بلحم الغنم العراقي المنزوم</p><div class="item-footer"><span class="price">23,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('جدر دولمة عائلي',23000,'images/item-dolma-family.jpg','🍃')">+</button></div></div></div>
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-dolma-ribs.jpg" alt="جدر دولمة مع ضلوع" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍃</div>'"><span class="item-badge">مميز</span></div><div class="item-body"><h4>جدر دولمة عائلي مع كيلو ضلوع</h4><p>دولمة بغدادية مع كيلو ضلوع غنم قوزي مشوية بالتنور</p><div class="item-footer"><span class="price">55,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('جدر دولمة مع كيلو ضلوع',55000,'images/item-dolma-ribs.jpg','🍃')">+</button></div></div></div>
-      </div>
-      <div class="sides-row">
-        <div class="side-pill"><span>🍚</span><strong>تمن ومرق</strong><span class="sp">6,000 دينار</span><button class="add-btn-rnd" onclick="addToCart('تمن ومرق',6000,'','🍚')">+</button></div>
-        <div class="side-pill"><span>💧</span><strong>ماء وشاي لكل شخص</strong><span class="sp">1,000 دينار</span><button class="add-btn-rnd" onclick="addToCart('ماء وشاي',1000,'','💧')">+</button></div>
-      </div>
-    </div>
-
-    <!-- ───── EASTERN DISHES ───── -->
-    <div class="cat-panel" id="cat-eastern">
-      <div class="cat-banner" style="background-image:url('images/cat-eastern.jpg')">
-        <div class="cat-banner-overlay"></div>
-        <div class="cat-banner-text"><h3>الأطباق الشرقية</h3><span>Eastern Dishes</span></div>
-      </div>
-
-      <!-- Big offer -->
-      <div class="offer-card">
-        <div class="offer-card-left">
-          <div class="offer-img-wrap"><img src="images/item-qozi.jpg" alt="صينية عرض قوزي ودجاج" onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>🌟</div>'"></div>
-        </div>
-        <div class="offer-card-right">
-          <span class="offer-badge">🌟 عرض مميز</span>
-          <h4>صينية عرض قوزي ودجاج</h4>
-          <div class="offer-chips"><span>قطعة قوزي ٥٥٠غم</span><span>نصف دجاجة</span><span>٢ مرق</span><span>تمن مشكل</span><span>خبز</span><span>مقبلات</span></div>
-          <div class="offer-footer">
-            <div class="offer-price">42,000 <span>دينار</span></div>
-            <button class="add-main-btn" onclick="addToCart('صينية عرض قوزي ودجاج',42000,'images/item-qozi.jpg','🌟')">أضف للسلة +</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="items-grid">
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-qozi.jpg" alt="وجبة قوزي" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🐑</div>'"></div><div class="item-body"><h4>وجبة قوزي</h4><p>قطعة لحم غنم ٥٥٠غم على طبق تمن مشكل ومرق ومقبلات</p><div class="item-footer"><span class="price">27,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('وجبة قوزي',27000,'images/item-qozi.jpg','🐑')">+</button></div></div></div>
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-qozi-jumbo.jpg" alt="قوزي جامبو" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🐑</div>'"><span class="item-badge">جامبو</span></div><div class="item-body"><h4>قوزي جامبو</h4><p>كيلو لحم غنم عراقي على طبق تمن مشكل</p><div class="item-footer"><span class="price">60,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('قوزي جامبو',60000,'images/item-qozi-jumbo.jpg','🐑')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-tashreeb.jpg" alt="تشريب لحم" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍖</div>'"></div><div class="item-body"><h4>تشريب لحم</h4><p>قطعة لحم غنم ٥٥٠غم على طبق تشريب خبز بصلصة اللحم</p><div class="item-footer"><span class="price">22,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('تشريب لحم',22000,'images/item-tashreeb.jpg','🍖')">+</button></div></div></div>
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-ribs-kilo.jpg" alt="كيلو ضلوع" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🦴</div>'"></div><div class="item-body"><h4>كيلو ضلوع</h4><p>كيلو ضلوع غنم مطبوخة ومشوية بالتنور على صينية تمن مشكل</p><div class="item-footer"><span class="price">43,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('كيلو ضلوع',43000,'images/item-ribs-kilo.jpg','🦴')">+</button></div></div></div>
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-ribs-double.jpg" alt="صينية ضلوع دبل" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🦴</div>'"><span class="item-badge">دبل</span></div><div class="item-body"><h4>صينية ضلوع دبل</h4><p>كيلوين ضلوع مطبوخة ومشوية بالتنور على صينية تمن</p><div class="item-footer"><span class="price">90,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('صينية ضلوع دبل',90000,'images/item-ribs-double.jpg','🦴')">+</button></div></div></div>
-      </div>
-
-      <!-- Qozi trays -->
-      <div class="tray-block">
-        <div class="tray-title">🐑 صينيات قوزي</div>
-        <div class="tray-grid">
-          <div class="tray-cell"><span>٣ قطع</span><span class="tp">9,000</span><button class="add-btn-rnd sm" onclick="addToCart('صينية قوزي 3 قطع',9000,'','🐑')">+</button></div>
-          <div class="tray-cell"><span>٤ قطع</span><span class="tp">12,000</span><button class="add-btn-rnd sm" onclick="addToCart('صينية قوزي 4 قطع',12000,'','🐑')">+</button></div>
-          <div class="tray-cell"><span>٥ قطع</span><span class="tp">15,000</span><button class="add-btn-rnd sm" onclick="addToCart('صينية قوزي 5 قطع',15000,'','🐑')">+</button></div>
-          <div class="tray-cell"><span>٦ قطع</span><span class="tp">17,500</span><button class="add-btn-rnd sm" onclick="addToCart('صينية قوزي 6 قطع',17500,'','🐑')">+</button></div>
-          <div class="tray-cell"><span>٧ قطع</span><span class="tp">20,000</span><button class="add-btn-rnd sm" onclick="addToCart('صينية قوزي 7 قطع',20000,'','🐑')">+</button></div>
-          <div class="tray-cell"><span>٨ قطع</span><span class="tp">23,000</span><button class="add-btn-rnd sm" onclick="addToCart('صينية قوزي 8 قطع',23000,'','🐑')">+</button></div>
-          <div class="tray-cell"><span>٩ قطع</span><span class="tp">26,000</span><button class="add-btn-rnd sm" onclick="addToCart('صينية قوزي 9 قطع',26000,'','🐑')">+</button></div>
-          <div class="tray-cell"><span>١٠ قطع</span><span class="tp">30,000</span><button class="add-btn-rnd sm" onclick="addToCart('صينية قوزي 10 قطع',30000,'','🐑')">+</button></div>
-        </div>
-        <div class="tray-title mt1">🐑 صينيات خروف</div>
-        <div class="tray-grid">
-          <div class="tray-cell"><span>ربع خروف ٣ كغم</span><span class="tp">15,000</span><button class="add-btn-rnd sm" onclick="addToCart('ربع خروف 3 كغم',15000,'','🐑')">+</button></div>
-          <div class="tray-cell"><span>نصف خروف ٧ كغم</span><span class="tp">35,000</span><button class="add-btn-rnd sm" onclick="addToCart('نصف خروف 7 كغم',35000,'','🐑')">+</button></div>
-          <div class="tray-cell"><span>ربع خروف ٣.٥ كغم</span><span class="tp">175,000</span><button class="add-btn-rnd sm" onclick="addToCart('ربع خروف 3.5 كغم',175000,'','🐑')">+</button></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ───── FISH ───── -->
-    <div class="cat-panel" id="cat-fish">
-      <div class="cat-banner" style="background-image:url('images/cat-fish.jpg')">
-        <div class="cat-banner-overlay" style="background:linear-gradient(135deg,rgba(0,30,60,0.75),rgba(0,80,140,0.55))"></div>
-        <div class="cat-banner-text"><h3>الأسماك</h3><span>Fresh Fish · Tanoor & Grill</span></div>
-      </div>
-      <div class="items-grid">
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-carp.jpg" alt="سمك كارب" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🐟</div>'"></div><div class="item-body"><h4>سمك كارب مقلي / مشوي</h4><p>مع تمن أحمر وخبز ومقبلات · نصف سمكة</p><div class="item-footer"><span class="price">25,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('سمك كارب مقلي/مشوي',25000,'images/item-carp.jpg','🐟')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-zubaidi.jpg" alt="سمك زبيدي" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🐟</div>'"></div><div class="item-body"><h4>سمك زبيدي مقلي</h4><p>مع تمن أحمر وخبز ومقبلات</p><div class="item-footer"><span class="price">15,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('سمك زبيدي مقلي',15000,'images/item-zubaidi.jpg','🐟')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-salmon.jpg" alt="سمك سلمون" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🐠</div>'"></div><div class="item-body"><h4>سمك سلمون</h4><p>مع تمن أحمر وخبز ومقبلات</p><div class="item-footer"><span class="price">15,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('سمك سلمون',15000,'images/item-salmon.jpg','🐠')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-zori.jpg" alt="سمك زوري" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🐡</div>'"></div><div class="item-body"><h4>سمك زوري</h4><p>مع تمن أحمر وخبز ومقبلات</p><div class="item-footer"><span class="price">12,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('سمك زوري',12000,'images/item-zori.jpg','🐡')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-jarri.jpg" alt="سمك جري" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🐟</div>'"></div><div class="item-body"><h4>سمك جري</h4><p>مع تمن أحمر وخبز ومقبلات</p><div class="dual-btns"><div><small>نفر</small><span class="price">15,000</span><button class="add-btn-rnd" onclick="addToCart('سمك جري نفر',15000,'images/item-jarri.jpg','🐟')">+</button></div><div><small>نص</small><span class="price">10,000</span><button class="add-btn-rnd" onclick="addToCart('سمك جري نص',10000,'images/item-jarri.jpg','🐟')">+</button></div></div></div></div>
-      </div>
-      <div class="offer-card dark-offer">
-        <div class="offer-card-left"><div class="offer-img-wrap"><img src="images/item-masgoof.jpg" alt="مسكوف" onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>🔥</div>'"></div></div>
-        <div class="offer-card-right">
-          <span class="offer-badge">🔥 أكلة خاصة</span>
-          <h4>سمك كارب مسكوف بالتنور</h4>
-          <p>سمكة كارب كاملة مشوية بالتنور مع تتبيلة خاصة والخبز والمقبلات</p>
-          <div class="dual-btns white">
-            <div><small>كيلوين ونص</small><span class="price-w">35,000 دينار</span><button class="add-btn-rnd" onclick="addToCart('كارب مسكوف 2.5 كيلو',35000,'images/item-masgoof.jpg','🐟')">+</button></div>
-            <div><small>ثلاثة كيلوات</small><span class="price-w">40,000 دينار</span><button class="add-btn-rnd" onclick="addToCart('كارب مسكوف 3 كيلو',40000,'images/item-masgoof.jpg','🐟')">+</button></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ───── FAST FOOD ───── -->
-    <div class="cat-panel" id="cat-fast">
-      <div class="cat-banner" style="background-image:url('images/cat-fast.jpg')">
-        <div class="cat-banner-overlay"></div>
-        <div class="cat-banner-text"><h3>أكلات سريعة</h3><span>Fast Food</span></div>
-      </div>
-      <div class="items-grid">
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-burger-classic.jpg" alt="بركر لحم كلاسك" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍔</div>'"></div><div class="item-body"><h4>بركر لحم كلاسك</h4><p>مع بطاطا مقلية وببسي</p><div class="item-footer"><span class="price">5,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('بركر لحم كلاسك',5000,'images/item-burger-classic.jpg','🍔')">+</button></div></div></div>
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-burger-double.jpg" alt="بركر لحم دبل" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍔</div>'"><span class="item-badge">دبل</span></div><div class="item-body"><h4>بركر لحم دبل</h4><p>مع بطاطا مقلية وببسي</p><div class="item-footer"><span class="price">9,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('بركر لحم دبل',9000,'images/item-burger-double.jpg','🍔')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-burger-chicken.jpg" alt="بركر دجاج" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍔</div>'"></div><div class="item-body"><h4>بركر دجاج</h4><p>مع بطاطا مقلية وببسي</p><div class="item-footer"><span class="price">5,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('بركر دجاج',5000,'images/item-burger-chicken.jpg','🍔')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-scalop.jpg" alt="سكالوب دجاج" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍗</div>'"></div><div class="item-body"><h4>سكالوب دجاج</h4><p>مع بطاطا مقلية وببسي</p><div class="item-footer"><span class="price">5,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('سكالوب دجاج',5000,'images/item-scalop.jpg','🍗')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-risotto.jpg" alt="ريزو" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍚</div>'"></div><div class="item-body"><h4>ريزو</h4><p>ريزو بالنكهة الأصيلة</p><div class="item-footer"><span class="price">6,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('ريزو',6000,'images/item-risotto.jpg','🍚')">+</button></div></div></div>
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-arais-fast.jpg" alt="عرايس لحم" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥙</div>'"></div><div class="item-body"><h4>عرايس لحم</h4><p>خبز محشو باللحم المشوي بالفحم</p><div class="item-footer"><span class="price">15,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('عرايس لحم',15000,'images/item-arais-fast.jpg','🥙')">+</button></div></div></div>
-      </div>
-    </div>
-
-    <!-- ───── SALADS ───── -->
-    <div class="cat-panel" id="cat-salads">
-      <div class="cat-banner" style="background-image:url('images/cat-salads.jpg')">
-        <div class="cat-banner-overlay" style="background:linear-gradient(135deg,rgba(10,40,10,0.75),rgba(30,100,30,0.5))"></div>
-        <div class="cat-banner-text"><h3>السلطات</h3><span>Salads & Appetizers</span></div>
-      </div>
-      <div class="items-grid">
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-mezze-small.jpg" alt="كاسة مقبلات" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥗</div>'"></div><div class="item-body"><h4>كاسة مقبلات صغيرة</h4><p></p><div class="item-footer"><span class="price">1,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('كاسة مقبلات صغيرة',1000,'images/item-mezze-small.jpg','🥗')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-jarjeer.jpg" alt="جرجير" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥗</div>'"></div><div class="item-body"><h4>جرجير بالمكسرات والجبن</h4><p></p><div class="item-footer"><span class="price">4,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('جرجير بالمكسرات والجبن',4000,'images/item-jarjeer.jpg','🥗')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-arabic-salad.jpg" alt="سلطة عربية" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥗</div>'"></div><div class="item-body"><h4>سلطة عربية ناعمة</h4><p></p><div class="item-footer"><span class="price">3,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('سلطة عربية ناعمة',3000,'images/item-arabic-salad.jpg','🥗')">+</button></div></div></div>
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-mezze-plate.jpg" alt="صحن مشكل مقبلات" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥗</div>'"></div><div class="item-body"><h4>صحن مشكل مقبلات</h4><p></p><div class="item-footer"><span class="price">7,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('صحن مشكل مقبلات',7000,'images/item-mezze-plate.jpg','🥗')">+</button></div></div></div>
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-fattoush.jpg" alt="فتوش" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥙</div>'"></div><div class="item-body"><h4>فتوش</h4><p></p><div class="item-footer"><span class="price">6,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('فتوش',6000,'images/item-fattoush.jpg','🥙')">+</button></div></div></div>
-        <div class="item-card featured" data-aos><div class="item-img-wrap"><img src="images/item-tabbouleh.jpg" alt="تبولة" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🌿</div>'"></div><div class="item-body"><h4>تبولة</h4><p></p><div class="item-footer"><span class="price">6,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('تبولة',6000,'images/item-tabbouleh.jpg','🌿')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-mezze-small.jpg" alt="جاجيك" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🥬</div>'"></div><div class="item-body"><h4>جاجيك</h4><p></p><div class="item-footer"><span class="price">3,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('جاجيك',3000,'','🥬')">+</button></div></div></div>
-        <div class="item-card" data-aos><div class="item-img-wrap"><img src="images/item-mezze-small.jpg" alt="منبل" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🍆</div>'"></div><div class="item-body"><h4>منبل</h4><p></p><div class="item-footer"><span class="price">4,000 <small>دينار</small></span><button class="add-btn-rnd" onclick="addToCart('منبل',4000,'','🍆')">+</button></div></div></div>
-      </div>
-    </div>
-
-    <!-- ───── COFFEE & DRINKS ───── -->
-    <div class="cat-panel" id="cat-coffee">
-      <div class="cat-banner" style="background-image:url('images/cat-coffee.jpg')">
-        <div class="cat-banner-overlay" style="background:linear-gradient(135deg,rgba(20,10,0,0.8),rgba(80,40,10,0.6))"></div>
-        <div class="cat-banner-text"><h3>قهوة ومشروبات</h3><span>Coffee & Drinks · نشرب جاي ونتولف</span></div>
-      </div>
-
-      <div class="drinks-section">
-        <div class="drinks-label">☕ قهوة ساخنة · Hot Coffee</div>
-        <div class="drinks-grid">
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-espresso.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>☕</div>'"></div><div class="drink-body"><span>إسبريسو</span><div class="drink-ft"><span class="dp">2,000</span><button class="add-btn-rnd sm" onclick="addToCart('إسبريسو',2000,'images/item-espresso.jpg','☕')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-espresso.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>☕</div>'"></div><div class="drink-body"><span>دبل إسبريسو</span><div class="drink-ft"><span class="dp">3,000</span><button class="add-btn-rnd sm" onclick="addToCart('دبل إسبريسو',3000,'images/item-espresso.jpg','☕')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-cappuccino.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>☕</div>'"></div><div class="drink-body"><span>كابتشينو</span><div class="drink-ft"><span class="dp">3,000</span><button class="add-btn-rnd sm" onclick="addToCart('كابتشينو',3000,'images/item-cappuccino.jpg','☕')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-americano.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>☕</div>'"></div><div class="drink-body"><span>أمريكانو</span><div class="drink-ft"><span class="dp">3,000</span><button class="add-btn-rnd sm" onclick="addToCart('أمريكانو',3000,'images/item-americano.jpg','☕')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-latte.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>☕</div>'"></div><div class="drink-body"><span>لاتيه</span><div class="drink-ft"><span class="dp">3,000</span><button class="add-btn-rnd sm" onclick="addToCart('لاتيه',3000,'images/item-latte.jpg','☕')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-hot-chocolate.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🍫</div>'"></div><div class="drink-body"><span>شوكولا ساخنة</span><div class="drink-ft"><span class="dp">3,000</span><button class="add-btn-rnd sm" onclick="addToCart('شوكولا ساخنة',3000,'images/item-hot-chocolate.jpg','🍫')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-mocha.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>☕</div>'"></div><div class="drink-body"><span>موكا</span><div class="drink-ft"><span class="dp">3,000</span><button class="add-btn-rnd sm" onclick="addToCart('موكا',3000,'images/item-mocha.jpg','☕')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-spanish-latte.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>☕</div>'"></div><div class="drink-body"><span>سبانش لاتيه</span><div class="drink-ft"><span class="dp">4,000</span><button class="add-btn-rnd sm" onclick="addToCart('سبانش لاتيه',4000,'images/item-spanish-latte.jpg','☕')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-turkish-coffee.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🫖</div>'"></div><div class="drink-body"><span>قهوة تركية</span><div class="drink-ft"><span class="dp">2,000</span><button class="add-btn-rnd sm" onclick="addToCart('قهوة تركية',2000,'images/item-turkish-coffee.jpg','🫖')">+</button></div></div></div>
-        </div>
-      </div>
-
-      <div class="drinks-section">
-        <div class="drinks-label">🧊 قهوة مثلجة · Iced Coffee — 3,000 دينار</div>
-        <div class="drinks-grid">
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-latte.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🧊</div>'"></div><div class="drink-body"><span>لاتيه مثلج</span><div class="drink-ft"><span class="dp">3,000</span><button class="add-btn-rnd sm" onclick="addToCart('لاتيه مثلج',3000,'','🧊')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-americano.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🧊</div>'"></div><div class="drink-body"><span>أمريكانو مثلج</span><div class="drink-ft"><span class="dp">3,000</span><button class="add-btn-rnd sm" onclick="addToCart('أمريكانو مثلج',3000,'','🧊')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-spanish-latte.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🧊</div>'"></div><div class="drink-body"><span>سبانش لاتيه مثلج</span><div class="drink-ft"><span class="dp">3,000</span><button class="add-btn-rnd sm" onclick="addToCart('سبانش لاتيه مثلج',3000,'','🧊')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-mocha.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🧊</div>'"></div><div class="drink-body"><span>موكا مثلج</span><div class="drink-ft"><span class="dp">3,000</span><button class="add-btn-rnd sm" onclick="addToCart('موكا مثلج',3000,'','🧊')">+</button></div></div></div>
-        </div>
-      </div>
-
-      <div class="drinks-section">
-        <div class="drinks-label">🥤 فرابتشينو — 4,000 دينار</div>
-        <div class="drinks-grid">
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-caramel-frappe.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🥤</div>'"></div><div class="drink-body"><span>كراميل فراب</span><div class="drink-ft"><span class="dp">4,000</span><button class="add-btn-rnd sm" onclick="addToCart('كراميل فراب',4000,'images/item-caramel-frappe.jpg','🥤')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-mocha.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🥤</div>'"></div><div class="drink-body"><span>موكا فراب</span><div class="drink-ft"><span class="dp">4,000</span><button class="add-btn-rnd sm" onclick="addToCart('موكا فراب',4000,'','🥤')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-milkshake.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🥤</div>'"></div><div class="drink-body"><span>ملك شيك</span><div class="drink-ft"><span class="dp">4,000</span><button class="add-btn-rnd sm" onclick="addToCart('ملك شيك',4000,'images/item-milkshake.jpg','🥤')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap"><img src="images/item-caramel-frappe.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🥤</div>'"></div><div class="drink-body"><span>فانيلا / أوريو / لوتس</span><div class="drink-ft"><span class="dp">4,000</span><button class="add-btn-rnd sm" onclick="addToCart('فراب لوتس/أوريو',4000,'','🥤')">+</button></div></div></div>
-        </div>
-      </div>
-
-      <div class="drinks-section">
-        <div class="drinks-label">🫖 مشروبات · Beverages</div>
-        <div class="drinks-grid wide">
-          <div class="drink-card wide-card" data-aos><div class="drink-img-wrap"><img src="images/item-iced-tea-lemon.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🫖</div>'"></div><div class="drink-body"><span>شاي مثلج بالليمون والنعناع · ١ لتر</span><div class="drink-ft"><span class="dp">7,000</span><button class="add-btn-rnd sm" onclick="addToCart('شاي مثلج بالليمون والنعناع',7000,'images/item-iced-tea-lemon.jpg','🫖')">+</button></div></div></div>
-          <div class="drink-card wide-card" data-aos><div class="drink-img-wrap"><img src="images/item-iced-tea-peach.jpg" onerror="this.parentElement.innerHTML='<div class=\'img-ph sm\'>🫖</div>'"></div><div class="drink-body"><span>شاي مثلج بالخوخ · ١ لتر</span><div class="drink-ft"><span class="dp">7,000</span><button class="add-btn-rnd sm" onclick="addToCart('شاي مثلج بالخوخ',7000,'images/item-iced-tea-peach.jpg','🫖')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap" style="background:#f0f0f0"><div class="img-ph sm">🥤</div></div><div class="drink-body"><span>مشروبات غازية</span><div class="drink-ft"><span class="dp">1,000</span><button class="add-btn-rnd sm" onclick="addToCart('مشروب غازي',1000,'','🥤')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap" style="background:#f8f8f8"><div class="img-ph sm">🥛</div></div><div class="drink-body"><span>لبن</span><div class="drink-ft"><span class="dp">1,000</span><button class="add-btn-rnd sm" onclick="addToCart('لبن',1000,'','🥛')">+</button></div></div></div>
-          <div class="drink-card" data-aos><div class="drink-img-wrap" style="background:#f8f8f8"><div class="img-ph sm">💧</div></div><div class="drink-body"><span>ماء + شاي</span><div class="drink-ft"><span class="dp">1,000</span><button class="add-btn-rnd sm" onclick="addToCart('ماء وشاي',1000,'','💧')">+</button></div></div></div>
-        </div>
-        <div class="hookah-card" data-aos>
-          <div class="hookah-img-wrap"><img src="images/item-hookah.jpg" alt="نركيله" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'>🌀</div>'"></div>
-          <div class="hookah-info">
-            <h4>نركيله</h4>
-            <p>شيشة عراقية أصيلة</p>
-            <div class="hookah-ft">
-              <span class="price">6,000 <small>دينار</small></span>
-              <span class="plus-note">+ إضافة نكهة 1,000 دينار</span>
-              <button class="add-btn-rnd" onclick="addToCart('نركيله',6000,'images/item-hookah.jpg','🌀')">+</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div><!-- end menu-body -->
-</section>
-
-<!-- ═══════════════════════════════════
-     ABOUT
-═══════════════════════════════════ -->
-<section id="about">
-  <div class="about-wrap">
-    <div class="section-ornament"><span></span><span class="orn-icon">🔥</span><span></span></div>
-    <h2 class="section-title-ar">عن مطعم العريشة</h2>
-    <p class="section-title-en">About Al-Areesha</p>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>منذ عام ١٩٨٢، يقدم مطعم وتجهيزات العريشة أفضل الأطباق العراقية الأصيلة في قلب بغداد. نحن فخورون بتقديم دجاج التنور بالنكهة التقليدية العريقة التي توارثناها عبر الأجيال.</p>
-        <p class="en">Since 1982, Al-Areesha Restaurant has been serving authentic Iraqi cuisine in the heart of Baghdad — crafted with recipes passed through generations.</p>
-      </div>
-      <div class="about-stats">
-        <div class="stat"><div class="stat-n">١٩٨٢</div><div class="stat-l">سنة التأسيس</div></div>
-        <div class="stat"><div class="stat-n">+٤٠</div><div class="stat-l">سنة خبرة</div></div>
-        <div class="stat"><div class="stat-n">١٠٠%</div><div class="stat-l">عراقي أصيل</div></div>
-      </div>
-    </div>
-    <div class="features-grid">
-      <div class="feat"><div class="feat-icon">🔥</div><h3>تنور أصيل</h3><p>نستخدم التنور التقليدي العراقي في طهي جميع أطباقنا</p></div>
-      <div class="feat"><div class="feat-icon">🐑</div><h3>لحوم عراقية</h3><p>نختار أجود أنواع اللحوم العراقية الطازجة يومياً</p></div>
-      <div class="feat"><div class="feat-icon">🛵</div><h3>توصيل سريع</h3><p>نوصل طلبك طازجاً وساخناً لباب بيتك</p></div>
-    </div>
+<style>
+.pick{background:var(--ink);color:var(--cream);padding:58px 0 50px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.ph2{font-size:clamp(40px,10vw,72px);line-height:1;margin-bottom:8px}
+.ph2 em{font-style:normal;color:var(--ember)}
+.sub2{color:rgba(255,244,227,.65);font-size:15.5px;margin-bottom:26px}
+.tiles{display:grid;gap:14px}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:5/4;display:block;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:-2}
+.tile:hover img{transform:scale(1.07)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,13,10,.92) 8%,rgba(18,13,10,.1) 60%);z-index:-1}
+.tile .num{position:absolute;top:14px;right:18px;font-family:'Lalezar';font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,244,227,.85)}
+.tile .cap{position:absolute;bottom:18px;right:20px;left:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.tile h3{font-family:'Lalezar';font-weight:400;font-size:34px;line-height:1;color:#fff}
+.tile small{display:block;font-size:13.5px;color:rgba(255,244,227,.75);margin-top:6px;font-weight:500}
+.tile .go{width:48px;height:48px;border-radius:50%;background:var(--fire);display:grid;place-items:center;flex:0 0 auto;transition:transform .3s}
+.tile:hover .go{transform:rotate(-45deg)}
+.tile .go svg{width:20px;height:20px;color:#fff}
+.or{text-align:center;font-family:'Lalezar';font-size:24px;color:var(--ember);margin-top:22px}
+</style>
+<section class="pick" id="pick">
+  <div class="wrap">
+    <h2 class="ph2 disp rv">اختار <em>01</em> لو <em>02</em>…</h2>
+    <p class="sub2 rv">…لو خذ الثلاثة. محد راح يحاسبك.</p>
+    <div class="tiles" id="tiles"></div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     CONTACT
-═══════════════════════════════════ -->
-<section id="contact">
-  <div class="contact-wrap">
-    <div class="section-ornament"><span></span><span class="orn-icon">📍</span><span></span></div>
-    <h2 class="section-title-ar">تواصل معنا</h2>
-    <p class="section-title-en">Contact Us</p>
-    <div class="contact-grid">
-      <a class="contact-card red" href="tel:+9647811144842">
-        <div class="cc-icon">📞</div>
-        <div class="cc-label">اتصل بنا</div>
-        <div class="cc-val">+964 781 114 4842</div>
-      </a>
-      <a class="contact-card green" href="https://wa.me/9647811144842" target="_blank">
-        <div class="cc-icon">💬</div>
-        <div class="cc-label">واتساب · اطلب الآن</div>
-        <div class="cc-val">WhatsApp Order</div>
-      </a>
-      <a class="contact-card sand" href="https://maps.google.com/?q=أبو+حنيفة+الأعظمية+بغداد" target="_blank">
-        <div class="cc-icon">📍</div>
-        <div class="cc-label">الموقع</div>
-        <div class="cc-val">بغداد · الأعظمية<br><small>مقابل جامع الإمام أبو حنيفة النعمان</small></div>
-      </a>
-      <div class="contact-card sand">
-        <div class="cc-icon">⏰</div>
-        <div class="cc-label">أوقات العمل</div>
-        <div class="cc-val">٨ صباحاً – ١٢ منتصف الليل<br><small>يومياً · Daily</small></div>
-      </div>
-    </div>
-  </div>
+<style>
+.menu{background:var(--paper);color:var(--text);border-radius:34px 34px 0 0;position:relative;z-index:2;padding-bottom:30px}
+.chips{position:sticky;top:60px;z-index:30;background:var(--paper);border-radius:34px 34px 0 0;border-bottom:1px solid var(--line)}
+.chips-in{max-width:1080px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:16px 18px 12px;scrollbar-width:none}
+.chips-in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:0;background:var(--card);color:var(--text);border-radius:999px;padding:10px 18px;font-size:14.5px;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1.5px var(--line) inset;transition:background .2s,color .2s}
+.chip.on{background:var(--ink);color:var(--ember);box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.on{background:var(--fire);color:#fff}}
+:root[data-theme="dark"] .chip.on{background:var(--fire);color:#fff}
+.cat{scroll-margin-top:124px;padding-top:40px}
+.cat-h{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px}
+.cat-h .no{font-family:'Lalezar';font-size:72px;line-height:.8;color:transparent;-webkit-text-stroke:2px var(--fire)}
+.cat-h h2{font-family:'Lalezar';font-weight:400;font-size:clamp(34px,8vw,48px);line-height:1}
+.cat-h .cnt{margin-inline-start:auto;font-size:13px;font-weight:600;color:var(--muted);padding-bottom:6px}
+.cat-h .note{display:inline-block;background:var(--ember);color:var(--ink);font-family:'IBM Plex Sans Arabic';font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-inline-start:6px}
+.grid{display:grid;gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.it{background:var(--card);border-radius:22px;padding:12px;display:flex;gap:14px;align-items:center;min-width:0;box-shadow:0 1px 0 var(--line),0 10px 24px rgba(18,13,10,.05);transition:transform .2s}
+.it:hover{transform:translateY(-2px)}
+.it .th{width:86px;height:86px;border-radius:16px;overflow:hidden;flex:0 0 auto}
+.it .th img{width:100%;height:100%;object-fit:cover}
+.it .tx{flex:1;min-width:0}
+.it h4{font-size:16.5px;font-weight:700;line-height:1.4}
+.it .s{font-size:12.5px;color:var(--muted);font-weight:500}
+.it .p{font-family:'Lalezar';font-size:22px;color:var(--fire);line-height:1.2;margin-top:2px}
+.cur{font-family:'IBM Plex Sans Arabic';font-size:11.5px;font-weight:600;color:var(--muted);margin-inline-start:4px}
+.plus{width:46px;height:46px;border-radius:15px;border:0;background:var(--ink);color:var(--ember);display:grid;place-items:center;flex:0 0 auto;transition:transform .15s,background .2s}
+.plus:hover{background:var(--fire);color:#fff}.plus:active{transform:scale(.88)}
+.plus svg{width:22px;height:22px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plus{background:var(--fire);color:#fff}}
+:root[data-theme="dark"] .plus{background:var(--fire);color:#fff}
+.stp{display:flex;align-items:center;gap:2px;background:var(--fire);border-radius:15px;padding:5px;flex:0 0 auto}
+.stp button{width:32px;height:34px;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font-size:19px;font-weight:700;line-height:1}
+.stp span{min-width:24px;text-align:center;color:#fff;font-weight:700;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px;margin-top:9px}
+.op{position:relative;border:0;background:var(--paper);border-radius:13px;padding:8px 6px;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;line-height:1.35;box-shadow:0 0 0 1.5px var(--line) inset;transition:background .2s,color .2s}
+.op b{font-family:'Lalezar';font-weight:400;font-size:18px;color:var(--fire);line-height:1.1}
+.op.sel{background:var(--ink);color:var(--cream);box-shadow:none}.op.sel b{color:var(--ember)}
+.op .q,.pc .q{position:absolute;top:-8px;left:-6px;background:var(--fire);color:#fff;font-size:11.5px;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:none;place-items:center;padding:0 5px}
+.op.sel .q,.pc.sel .q{display:grid}
+.pcs{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:9px}
+.pc{position:relative;border:0;background:var(--ink);color:var(--cream);border-radius:20px;padding:14px 6px 12px;text-align:center;transition:transform .15s,background .2s}
+.pc:active{transform:scale(.94)}
+.pc .k{font-family:'Lalezar';font-size:40px;line-height:.9;color:var(--ember)}
+.pc .l{font-size:12px;font-weight:600;opacity:.7}
+.pc .pp{font-family:'Lalezar';font-size:17px;margin-top:4px}
+.pc.sel{background:var(--fire)}.pc.sel .k{color:#fff}.pc.sel .q{background:#fff;color:var(--fire)}
+.pcs-t{font-weight:700;font-size:15px;margin-top:22px;color:var(--muted)}
+</style>
+<section class="menu" id="menu">
+  <nav class="chips" aria-label="الأقسام"><div class="chips-in" id="chips"></div></nav>
+  <div class="wrap" id="cats"></div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <span>🔥</span>
-      <span>مطعم وتجهيزات العريشة</span>
-    </div>
-    <p class="footer-tag">نشرب جاي ونتولف عالراحة والجاي · Since 1982</p>
-    <div class="footer-links">
-      <a href="#menu">القائمة</a>
-      <a href="#about">عن المطعم</a>
-      <a href="#contact">تواصل</a>
-    </div>
-    <p class="footer-copy">© 2024 مطعم العريشة · جميع الحقوق محفوظة</p>
+<style>
+.foot{background:var(--ink);color:var(--cream);padding:60px 0 30px;overflow:hidden}
+.big{font-family:'Lalezar';font-size:clamp(90px,30vw,260px);line-height:.8;color:rgba(255,74,23,.22);text-align:center;white-space:nowrap;margin-bottom:26px}
+.fgrid{display:grid;gap:18px;text-align:center}
+.fgrid .ph{font-family:'Lalezar';font-size:38px;color:var(--ember);direction:ltr;display:inline-block}
+.fgrid p{color:rgba(255,244,227,.65);font-size:14.5px;line-height:1.9}
+.fgrid img{height:52px;margin:0 auto}
+</style>
+<footer class="foot">
+  <div class="big" aria-hidden="true">العريشة</div>
+  <div class="wrap fgrid">
+    <img src="img/logo_cream.png" alt="مطعم العريشة">
+    <div><p>للطلب والاستفسار</p><a class="ph" href="tel:+9647811144842">0781 114 4842</a></div>
+    <p>بغداد · توصيل واستلام · الأسعار بالدينار العراقي<br>دجاج تنور عراقي من ١٩٨٢</p>
   </div>
 </footer>
 
-<!-- CART -->
-<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
-<div class="cart-drawer" id="cartDrawer">
-  <div class="cart-hd">
-    <div class="cart-hd-left">
-      <span>🛒</span>
-      <h3>سلة الطلب</h3>
-      <span class="cart-mode-pill" id="cartModePill">🛵 توصيل</span>
+<style>
+.cbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;max-width:560px;margin:0 auto;background:var(--fire);color:#fff;border:0;border-radius:22px;padding:10px 10px 10px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 18px 40px rgba(255,74,23,.45);transform:translateY(150%);transition:transform .4s cubic-bezier(.2,.9,.25,1.2)}
+.cbar.show{transform:none}
+.cbar .l{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15.5px}
+.cbar .n{background:var(--ink);color:var(--ember);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:'Lalezar';font-size:22px}
+.cbar .t{font-family:'Lalezar';font-size:24px}
+.shade{position:fixed;inset:0;background:rgba(10,6,4,.6);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(3px)}
+.shade.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;max-width:560px;margin:0 auto;background:var(--paper);color:var(--text);border-radius:30px 30px 0 0;max-height:92vh;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.25,1)}
+.sheet.show{transform:none}
+.sh-h{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 12px}
+.sh-h h3{font-family:'Lalezar';font-weight:400;font-size:36px;line-height:1}
+.x{width:42px;height:42px;border-radius:50%;border:0;background:var(--card);font-size:18px;box-shadow:0 0 0 1.5px var(--line) inset}
+.sh-b{overflow-y:auto;padding:0 22px 10px;flex:1}
+.ci{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:12px;margin-bottom:8px}
+.ci .tx{flex:1;min-width:0}.ci h5{font-size:14.5px;font-weight:700}.ci .u{font-size:12px;color:var(--muted)}
+.ci .lt{font-family:'Lalezar';font-size:19px;min-width:76px;text-align:left}
+.ci .stp{padding:3px}.ci .stp button{width:28px;height:30px}
+.empty{text-align:center;color:var(--muted);padding:30px 0;font-weight:600}
+.form{display:grid;gap:12px;margin-top:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:16px;padding:5px;gap:5px;box-shadow:0 0 0 1.5px var(--line) inset}
+.seg button{border:0;background:transparent;padding:12px;border-radius:12px;font-weight:700;font-size:15px}
+.seg button.on{background:var(--ink);color:var(--ember)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on{background:var(--fire);color:#fff}}
+:root[data-theme="dark"] .seg button.on{background:var(--fire);color:#fff}
+.form label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px}
+.form input,.form textarea{width:100%;font-family:inherit;font-size:15.5px;padding:13px 15px;border-radius:14px;border:0;background:var(--card);color:var(--text);box-shadow:0 0 0 1.5px var(--line) inset;outline:none;transition:box-shadow .2s}
+.form input:focus,.form textarea:focus{box-shadow:0 0 0 2px var(--fire) inset}
+.form textarea{resize:none}
+.sh-f{padding:12px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.tot span:first-child{font-weight:700;color:var(--muted)}
+.tot span:last-child{font-family:'Lalezar';font-size:32px}
+.err{color:var(--fire);font-size:13.5px;font-weight:700;margin-bottom:8px;display:none}
+.wa{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#fff;border-radius:18px;padding:17px;font-weight:700;font-size:17px;box-shadow:0 12px 28px rgba(31,170,89,.32);transition:opacity .2s}
+.wa svg{width:24px;height:24px}.wa.off{opacity:.5}
+.toast{position:fixed;bottom:calc(98px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,16px);background:var(--ink);color:var(--ember);border:1px solid rgba(255,178,30,.3);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:80;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<button class="cbar" id="cbar" onclick="openCart()"><span class="l"><span class="n" id="cCount">0</span>كمّل طلبك</span><span class="t" id="cTotal">0</span></button>
+<div class="shade" id="shade" onclick="closeCart()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="السلة">
+  <div class="sh-h"><h3>طلبك</h3><button class="x" onclick="closeCart()" aria-label="إغلاق">✕</button></div>
+  <div class="sh-b">
+    <div id="items"></div>
+    <div class="form" id="form">
+      <div class="seg" id="seg"><button class="on" data-t="توصيل">توصيل</button><button data-t="استلام من المطعم">استلام</button></div>
+      <div><label for="fName">الاسم</label><input id="fName" autocomplete="name"></div>
+      <div><label for="fPhone">رقم الموبايل</label><input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXXX" dir="ltr" style="text-align:right"></div>
+      <div id="addrBox"><label for="fAddr">العنوان (المنطقة، أقرب نقطة دالة)</label><textarea id="fAddr" rows="2"></textarea></div>
+      <div><label for="fNote">ملاحظات</label><textarea id="fNote" rows="2" placeholder="مثلاً: بدون بصل، وقت التوصيل..."></textarea></div>
     </div>
-    <button class="cart-x" onclick="closeCart()">✕</button>
   </div>
-  <div class="cart-items" id="cartItems">
-    <div class="cart-empty">
-      <span>🛒</span>
-      <p>سلتك فارغة</p>
-      <p class="en">Your cart is empty</p>
-    </div>
-  </div>
-  <div class="cart-ft" id="cartFooter" style="display:none">
-    <div class="cart-total-row">
-      <span>المجموع الكلي</span>
-      <span id="cartTotal" class="cart-total-val">0 دينار</span>
-    </div>
-    <textarea id="cartNote" placeholder="📝 ملاحظات الطلب، العنوان، ملاحظات خاصة..." rows="3"></textarea>
-    <button class="wa-btn" onclick="sendToWhatsApp()">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-      إرسال الطلب عبر واتساب
-    </button>
+  <div class="sh-f">
+    <div class="tot"><span>المجموع</span><span id="sTotal">0</span></div>
+    <div class="err" id="err"></div>
+    <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+      أرسل الطلب على واتساب
+    </a>
   </div>
 </div>
+<div class="toast" id="toast"></div>
 
-<button class="float-cart-btn" id="floatCart" onclick="toggleCart()" style="display:none">
-  <span>🛒</span>
-  <span id="floatCount">0</span>
-</button>
+<script>
+const WA='9647811144842', CUR='د.ع';
+const N=v=>v.toLocaleString('en-US');
+// Prices: official "منيو سفري" images, version sent 4 Dec 2026.
+const MENU=[
+ {id:'tanoor',name:'دجاج بالتنور',items:[
+  {n:'نص دجاجة',s:'بدون تمن',p:9000,img:'chicken_box'},
+  {n:'نص دجاجة + تمن',p:12000,img:'chicken_box'},
+  {n:'دجاجة كاملة',p:18000,img:'chicken_tray'},
+  {n:'صينية دجاج',p:23000},
+  {n:'دجاجة ونص',p:37000}]},
+ {id:'quzi',name:'قوزي بالقطعة',items:[
+  {n:'نفر قوزي',p:19000,img:'quzi'},
+  {n:'قوزي جامبو',p:27000,img:'quzi'}],
+  pieces:[[2,35000],[3,54000],[4,70000],[5,89000],[6,104000],[7,122000],[8,140000],[9,186000],[10,165000],[11,194000],[12,210000]]},
+ {id:'trays',name:'صواني قوزي',items:[
+  {n:'صينية قوزي ونص دجاجة',p:32000},
+  {n:'صينية 2 قوزي ونص دجاجة',p:51000},
+  {n:'صينية قوزي ودجاجة',p:42000},
+  {n:'صينية قوزي ودجاجة',s:'الصنف الثاني بالمنيو',p:45000}]},
+ {id:'ribs',name:'ضلوع، تشريب وخروف',items:[
+  {n:'صينية ضلوع كيلو ونص',p:45000},
+  {n:'ضلع بقري',s:'كيلو',p:35000},
+  {n:'تشريب لحم غنم',p:16000},
+  {n:'ربع خروف',s:'3.5 كيلو',p:148000},
+  {n:'نصف خروف',s:'7 كيلو',p:350000}]},
+ {id:'grill',name:'المشويات',items:[
+  {n:'كباب لحم',img:'grill_kebab',o:[['نفر · 3 شيش',20000],['نص نفر · 2 شيش',14000],['شيش',7000]]},
+  {n:'تكة لحم',img:'grill_tikka',o:[['نفر · 3 شيش',20000],['نص نفر · 2 شيش',14000],['شيش',6000]]},
+  {n:'معلاك',o:[['نفر · 3 شيش',20000],['نص نفر · 2 شيش',14000]]},
+  {n:'كباب دجاج',img:'grill_chicken',o:[['نفر · 3 شيش',15000],['نص نفر · 2 شيش',10000],['شيش',5000]]},
+  {n:'مشكل مشاوي',o:[['نفر · 3 شيش',14000],['نص نفر · 2 شيش',14000]]},
+  {n:'دجاج مسحب',o:[['دجاجة كاملة',20000],['نص دجاجة',9000]]},
+  {n:'أجنحة',o:[['وجبة',12000],['نص وجبة',7000]]}]},
+ {id:'wings',name:'عروض الأجنحة',note:'بعد التاسعة ليلاً',items:[
+  {n:'35 قطعة أجنحة مشوية',p:16000},
+  {n:'70 قطعة أجنحة مشوية',p:27000}]},
+ {id:'kibbeh',name:'كبة موصلية',items:[
+  {n:'كبة موصلية',img:'kibbeh',o:[['كبيرة',12000],['وسط',10000]]}]},
+ {id:'dolma',name:'تمن و دولمة',items:[
+  {n:'تمن ومرق',p:6000},
+  {n:'وجبة دولمة',p:15000},
+  {n:'جدر دولمة عائلي',p:23000},
+  {n:'جدر دولمة عائلي + كيلو ضلع قوزي',p:50000}]},
+ {id:'fish',name:'الأسماك',items:[
+  {n:'مسكوف كارب',img:'masgouf',o:[['2.5 كيلو',35000],['3 كيلو',40000]]},
+  {n:'سمك جري',o:[['وجبة',20000],['نص وجبة',10000]]}]},
+ {id:'burger',name:'بركر وريزو',items:[
+  {n:'بركر لحم كلاسيك',p:6000},
+  {n:'بركر لحم دبل',p:11000},
+  {n:'بركر دجاج',p:5000},
+  {n:'سكالوب دجاج',p:5000},
+  {n:'ريزو',p:6000}]},
+ {id:'mezze',name:'مقبلات',items:[
+  {n:'حمص',p:5000},{n:'متبل',p:4000},{n:'فتوش',p:4000},{n:'تبولة',p:3000}]}
+];
+const TILES=[
+ {no:'01',t:'دجاج تنور',s:'نص، كاملة، لو صينية — من 9,000',img:'chicken_tray',go:'tanoor'},
+ {no:'02',t:'قوزي',s:'نفر، جامبو، لو للعزايم لحد 12 قطعة',img:'quzi',go:'quzi'},
+ {no:'03',t:'مشاوي فحم',s:'كباب، تكة، معلاك — بالنفر لو بالشيش',img:'kebab_plate',go:'grill'}];
 
-<script src="js/main.js"></script>
+const cart={};
+const key=(n,o)=>o?n+' — '+o:n;
+const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>';
+try{Object.assign(cart,JSON.parse(localStorage.getItem('areesha_cart')||'{}'))}catch(e){}
+function save(){try{localStorage.setItem('areesha_cart',JSON.stringify(cart))}catch(e){}}
+
+function ctl(k,p){const q=cart[k]?cart[k].q:0,e=encodeURIComponent(k);
+  return q?`<div class="stp"><button onclick="add('${e}',${p})" aria-label="زيادة">+</button><span>${q}</span><button onclick="sub('${e}')" aria-label="نقصان">−</button></div>`
+          :`<button class="plus" aria-label="أضف" onclick="add('${e}',${p})">${PLUS}</button>`}
+
+function row(i){
+  const th=i.img?`<div class="th"><img src="img/${i.img}.jpg" alt="" loading="lazy"></div>`:'';
+  if(i.o) return `<div class="it rv">${th}<div class="tx"><h4>${i.n}</h4><div class="opts">${i.o.map(([l,p])=>{const k=key(i.n,l);return `<button class="op" data-ok="${encodeURIComponent(k)}" onclick="add('${encodeURIComponent(k)}',${p})"><span class="q"></span>${l}<b>${N(p)}</b></button>`}).join('')}</div></div></div>`;
+  const k=key(i.n,i.s);
+  return `<div class="it rv">${th}<div class="tx"><h4>${i.n}</h4>${i.s?`<div class="s">${i.s}</div>`:''}<div class="p">${N(i.p)}<span class="cur">${CUR}</span></div></div><div data-k="${encodeURIComponent(k)}" data-p="${i.p}">${ctl(k,i.p)}</div></div>`;
+}
+
+function render(){
+  const words=['دجاج تنور','قوزي','كباب لحم','تكة','مسكوف','كبة موصلية','دولمة','تشريب','معلاك','من ١٩٨٢'];
+  const line=words.map(w=>`<span>${w}</span>`).join('');
+  document.getElementById('ticker').innerHTML=line+line;
+  document.getElementById('tiles').innerHTML=TILES.map(t=>`<a class="tile rv" href="#c-${t.go}" onclick="event.preventDefault();go('${t.go}')"><img src="img/${t.img}.jpg" alt="${t.t}" loading="lazy"><span class="num">${t.no}</span><span class="cap"><span><h3>${t.t}</h3><small>${t.s}</small></span><span class="go">${ARR}</span></span></a>`).join('');
+  document.getElementById('chips').innerHTML=MENU.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c.id}" onclick="go('${c.id}')">${c.name}</button>`).join('');
+  document.getElementById('cats').innerHTML=MENU.map((c,i)=>{
+    const count=c.items.length+(c.pieces?c.pieces.length:0);
+    return `<section class="cat" id="c-${c.id}">
+      <div class="cat-h rv"><span class="no">${String(i+1).padStart(2,'0')}</span><h2>${c.name}${c.note?`<span class="note">${c.note}</span>`:''}</h2><span class="cnt">${count} أصناف</span></div>
+      <div class="grid">${c.items.map(row).join('')}</div>
+      ${c.pieces?`<div class="pcs-t rv">للعزايم: اختار عدد القطع</div><div class="pcs">${c.pieces.map(([n,p])=>{const k=key('قوزي',n+(n<=10?' قطع':' قطعة'));return `<button class="pc rv" data-pk="${encodeURIComponent(k)}" onclick="add('${encodeURIComponent(k)}',${p})"><span class="q"></span><div class="k">${n}</div><div class="l">${n<=10?'قطع':'قطعة'}</div><div class="pp">${N(p)}</div></button>`}).join('')}</div>`:''}
+    </section>`}).join('');
+  observe(); refresh();
+}
+
+function add(e,p){const k=decodeURIComponent(e);if(!cart[k])cart[k]={p,q:0};cart[k].q++;save();refresh();if(!sheet.classList.contains('show'))toast('انضاف للسلة: '+k);const c=document.getElementById('cartPill');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+function sub(e){const k=decodeURIComponent(e);if(!cart[k])return;if(--cart[k].q<=0)delete cart[k];save();refresh()}
+
+function refresh(){
+  document.querySelectorAll('[data-k]').forEach(el=>{el.innerHTML=ctl(decodeURIComponent(el.dataset.k),+el.dataset.p)});
+  document.querySelectorAll('[data-ok],[data-pk]').forEach(el=>{const k=decodeURIComponent(el.dataset.ok||el.dataset.pk),q=cart[k]?cart[k].q:0;el.classList.toggle('sel',q>0);el.querySelector('.q').textContent=q});
+  const v=Object.values(cart),cnt=v.reduce((s,x)=>s+x.q,0),tot=v.reduce((s,x)=>s+x.q*x.p,0);
+  topCount.textContent=cnt;cCount.textContent=cnt;cTotal.textContent=N(tot)+' '+CUR;sTotal.textContent=N(tot)+' '+CUR;
+  cbar.classList.toggle('show',cnt>0);
+  const es=Object.entries(cart);
+  items.innerHTML=es.length?es.map(([k,x])=>{const e=encodeURIComponent(k);return `<div class="ci"><div class="tx"><h5>${k}</h5><div class="u">${N(x.p)} × ${x.q}</div></div><div class="lt">${N(x.p*x.q)}</div><div class="stp"><button onclick="add('${e}',${x.p})">+</button><span>${x.q}</span><button onclick="sub('${e}')">−</button></div></div>`}).join(''):'<div class="empty">السلة فارغة — اختار من المنيو</div>';
+  form.style.display=es.length?'grid':'none';
+  buildWA();
+}
+
+let type='توصيل';
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));addrBox.style.display=type==='توصيل'?'block':'none';buildWA()});
+['fName','fPhone','fAddr','fNote'].forEach(id=>document.getElementById(id).addEventListener('input',buildWA));
+function problems(){
+  if(!Object.keys(cart).length)return'السلة فارغة';
+  if(!fName.value.trim())return'اكتب اسمك';
+  if(fPhone.value.replace(/\D/g,'').length<10)return'اكتب رقم موبايل صحيح';
+  if(type==='توصيل'&&!fAddr.value.trim())return'اكتب عنوان التوصيل';
+  return'';
+}
+function buildWA(){
+  const pr=problems();waBtn.classList.toggle('off',!!pr);if(!pr)err.style.display='none';
+  const tot=Object.values(cart).reduce((s,x)=>s+x.q*x.p,0);
+  let m='*طلب جديد — مطعم العريشة*\n\n';
+  Object.entries(cart).forEach(([k,x])=>{m+=`• ${k} × ${x.q} = ${N(x.p*x.q)} ${CUR}\n`});
+  m+=`\n*المجموع: ${N(tot)} ${CUR}*\n\nنوع الطلب: ${type}\nالاسم: ${fName.value.trim()}\nالموبايل: ${fPhone.value.trim()}\n`;
+  if(type==='توصيل')m+=`العنوان: ${fAddr.value.trim()}\n`;
+  if(fNote.value.trim())m+=`ملاحظات: ${fNote.value.trim()}\n`;
+  waBtn.href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+}
+waBtn.addEventListener('click',e=>{const pr=problems();if(pr){e.preventDefault();err.textContent=pr;err.style.display='block'}});
+
+function openCart(){toastEl.classList.remove('show');shade.classList.add('show');sheet.classList.add('show')}
+function closeCart(){shade.classList.remove('show');sheet.classList.remove('show')}
+function go(id){const el=document.getElementById('c-'+id);scrollTo({top:el.getBoundingClientRect().top+scrollY-122,behavior:'smooth'})}
+let tt;function toast(t){toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),1400)}
+const toastEl=document.getElementById('toast');
+
+let io;function observe(){
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));return}
+  io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e));
+}
+addEventListener('scroll',()=>{let cur=MENU[0].id;for(const c of MENU){const el=document.getElementById('c-'+c.id);if(el&&el.getBoundingClientRect().top<150)cur=c.id}
+  document.querySelectorAll('.chip').forEach(ch=>{const on=ch.dataset.c===cur;if(on&&!ch.classList.contains('on'))ch.parentNode.scrollTo({left:ch.offsetLeft-ch.parentNode.clientWidth/2+ch.clientWidth/2,behavior:'smooth'});ch.classList.toggle('on',on)})},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+render();
+</script>
 </body>
 </html>
