@@ -38,8 +38,8 @@ img{display:block;max-width:100%}button{font-family:inherit;cursor:pointer;color
 </style>
 <!-- Analytics: fill in the two IDs below. Nothing loads while they are placeholders. -->
 <script>
-window.AREESHA_GA_ID='G-XXXXXXXXXX';      // Google Analytics 4 Measurement ID
-window.AREESHA_CLARITY_ID='XXXXXXXXXX';   // Microsoft Clarity Project ID
+window.AREESHA_GA_ID='G-6CQXY8WJBB';      // Google Analytics 4 Measurement ID
+window.AREESHA_CLARITY_ID='zoc3clfli2';   // Microsoft Clarity Project ID
 (function(){
   var ga=window.AREESHA_GA_ID, cl=window.AREESHA_CLARITY_ID;
   window.dataLayer=window.dataLayer||[];
@@ -457,15 +457,15 @@ function track(name,params){
 }
 const cartTotal=()=>Object.values(cart).reduce((s,x)=>s+x.q*x.p,0);
 const cartItems=()=>Object.entries(cart).map(([k,x])=>({item_name:k,price:x.p,quantity:x.q}));
-const _add=add;add=function(e,p){_add(e,p);const k=decodeURIComponent(e);track('add_to_cart',{currency:'IQD',value:p,items:[{item_name:k,price:p,quantity:1}]})};
-const _sub=sub;sub=function(e){const k=decodeURIComponent(e),p=cart[k]?cart[k].p:0;_sub(e);track('remove_from_cart',{currency:'IQD',value:p,items:[{item_name:k,price:p,quantity:1}]})};
-const _open=openCart;openCart=function(){_open();track('view_cart',{currency:'IQD',value:cartTotal(),items:cartItems()})};
+const _add=add;add=function(e,p){_add(e,p);const k=decodeURIComponent(e);track('add_to_cart',{value_iqd:p,items:[{item_name:k,price:p,quantity:1}]})};
+const _sub=sub;sub=function(e){const k=decodeURIComponent(e),p=cart[k]?cart[k].p:0;_sub(e);track('remove_from_cart',{value_iqd:p,items:[{item_name:k,price:p,quantity:1}]})};
+const _open=openCart;openCart=function(){_open();track('view_cart',{value_iqd:cartTotal(),items:cartItems()})};
 const _go=go;go=function(id){_go(id);const c=MENU.find(m=>m.id===id);track('select_content',{content_type:'category',item_id:id,category:c?c.name:id})};
 waBtn.addEventListener('click',()=>{const pr=problems();
   if(pr){track('order_form_error',{reason:pr});return}
   const v=cartTotal();
-  track('generate_lead',{currency:'IQD',value:v,order_type:type,items_count:Object.values(cart).reduce((s,x)=>s+x.q,0)});
-  track('whatsapp_order',{currency:'IQD',value:v,order_type:type,items:cartItems()});
+  track('generate_lead',{value_iqd:v,order_type:type,items_count:Object.values(cart).reduce((s,x)=>s+x.q,0)});
+  track('whatsapp_order',{value_iqd:v,order_type:type,items:cartItems()});
   try{if(window.clarity){clarity('set','order_type',type);clarity('upgrade','whatsapp_order')}}catch(e){}
 });
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('click',()=>track('phone_call',{location:'footer'})));
