@@ -267,6 +267,10 @@ window.AREESHA_CLARITY_ID='zoc3clfli2';   // Microsoft Clarity Project ID
 .form input,.form textarea{width:100%;font-family:inherit;font-size:15.5px;padding:13px 15px;border-radius:14px;border:0;background:var(--card);color:var(--text);box-shadow:0 0 0 1.5px var(--line) inset;outline:none;transition:box-shadow .2s}
 .form input:focus,.form textarea:focus{box-shadow:0 0 0 2px var(--fire) inset}
 .form textarea{resize:none}
+.form select{width:100%;font-family:inherit;font-size:15.5px;padding:13px 15px;border-radius:14px;border:0;background:var(--card);color:var(--text);box-shadow:0 0 0 1.5px var(--line) inset;outline:none;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:22px 50%,16px 50%;background-size:6px 6px;background-repeat:no-repeat}
+.form select:focus{box-shadow:0 0 0 2px var(--fire) inset}
+.dnote{font-size:13.5px;font-weight:600;color:var(--muted);margin:-4px 0 10px;display:flex;align-items:center;gap:6px}
+.dnote i{width:7px;height:7px;background:var(--fire);transform:rotate(45deg);display:inline-block;flex:0 0 auto}
 .sh-f{padding:12px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .tot span:first-child{font-weight:700;color:var(--muted)}
@@ -287,12 +291,14 @@ window.AREESHA_CLARITY_ID='zoc3clfli2';   // Microsoft Clarity Project ID
       <div class="seg" id="seg"><button class="on" data-t="توصيل">توصيل</button><button data-t="استلام من المطعم">استلام</button></div>
       <div><label for="fName">الاسم</label><input id="fName" autocomplete="name"></div>
       <div><label for="fPhone">رقم الموبايل</label><input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXXX" dir="ltr" style="text-align:right"></div>
-      <div id="addrBox"><label for="fAddr">العنوان (المنطقة، أقرب نقطة دالة)</label><textarea id="fAddr" rows="2"></textarea></div>
+      <div id="areaBox"><label for="fArea">المنطقة <span style="font-weight:600">(اختياري)</span></label><select id="fArea"><option value="">اختار منطقتك (اختياري)</option><optgroup label="الرصافة"><option>الأعظمية</option><option>الوزيرية</option><option>الكسرة</option><option>شارع فلسطين</option><option>زيونة</option><option>سبع أبكار</option><option>الكريعات</option><option>الشعب</option></optgroup><optgroup label="الكرخ"><option>الكاظمية</option><option>العطيفية</option><option>المنصور</option><option>اليرموك</option><option>الحارثية</option><option>العامرية</option><option>الغزالية</option><option>حي الجامعة</option><option>الشعلة</option><option>الحرية</option><option>العدل</option><option>البياع</option><option>السيدية</option><option>الدورة</option></optgroup><option>منطقة ثانية</option></select></div>
+      <div id="addrBox"><label for="fAddr">العنوان (أقرب نقطة دالة)</label><textarea id="fAddr" rows="2"></textarea></div>
       <div><label for="fNote">ملاحظات</label><textarea id="fNote" rows="2" placeholder="مثلاً: بدون بصل، وقت التوصيل..."></textarea></div>
     </div>
   </div>
   <div class="sh-f">
     <div class="tot"><span>المجموع</span><span id="sTotal">0</span></div>
+    <div class="dnote" id="dnote"><i></i>يُضاف سعر التوصيل حسب المنطقة</div>
     <div class="err" id="err"></div>
     <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
@@ -343,8 +349,7 @@ const MENU=[
   {n:'كبة موصلية',img:'kibbeh',o:[['كبيرة',12000],['وسط',10000]]}]},
  {id:'dolma',name:'تمن و دولمة',items:[
   {n:'تمن ومرق',p:6000},
-  {n:'وجبة دولمة',p:15000},
-  {n:'جدر دولمة عائلي',p:23000},
+  {n:'دولمة',p:18000},
   {n:'جدر دولمة عائلي + كيلو ضلع قوزي',p:50000}]},
  {id:'fish',name:'الأسماك',items:[
   {n:'مسكوف كارب',img:'masgouf',o:[['2.5 كيلو',35000],['3 كيلو',40000]]},
@@ -413,8 +418,9 @@ function refresh(){
 }
 
 let type='توصيل';
-seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));addrBox.style.display=type==='توصيل'?'block':'none';buildWA()});
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const dl=type==='توصيل';addrBox.style.display=dl?'block':'none';areaBox.style.display=dl?'block':'none';dnote.style.display=dl?'flex':'none';buildWA()});
 ['fName','fPhone','fAddr','fNote'].forEach(id=>document.getElementById(id).addEventListener('input',buildWA));
+fArea.addEventListener('change',buildWA);
 function problems(){
   if(!Object.keys(cart).length)return'السلة فارغة';
   if(!fName.value.trim())return'اكتب اسمك';
@@ -427,7 +433,8 @@ function buildWA(){
   const tot=Object.values(cart).reduce((s,x)=>s+x.q*x.p,0);
   let m='*طلب جديد — مطعم العريشة*\n\n';
   Object.entries(cart).forEach(([k,x])=>{m+=`• ${k} × ${x.q} = ${N(x.p*x.q)} ${CUR}\n`});
-  m+=`\n*المجموع: ${N(tot)} ${CUR}*\n\nنوع الطلب: ${type}\nالاسم: ${fName.value.trim()}\nالموبايل: ${fPhone.value.trim()}\n`;
+  m+=`\n*المجموع: ${N(tot)} ${CUR}*${type==='توصيل'?' + التوصيل حسب المنطقة':''}\n\nنوع الطلب: ${type}\nالاسم: ${fName.value.trim()}\nالموبايل: ${fPhone.value.trim()}\n`;
+  if(type==='توصيل'&&fArea.value)m+=`المنطقة: ${fArea.value}\n`;
   if(type==='توصيل')m+=`العنوان: ${fAddr.value.trim()}\n`;
   if(fNote.value.trim())m+=`ملاحظات: ${fNote.value.trim()}\n`;
   waBtn.href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
@@ -461,12 +468,16 @@ const _add=add;add=function(e,p){_add(e,p);const k=decodeURIComponent(e);track('
 const _sub=sub;sub=function(e){const k=decodeURIComponent(e),p=cart[k]?cart[k].p:0;_sub(e);track('remove_from_cart',{value_iqd:p,items:[{item_name:k,price:p,quantity:1}]})};
 const _open=openCart;openCart=function(){_open();track('view_cart',{value_iqd:cartTotal(),items:cartItems()})};
 const _go=go;go=function(id){_go(id);const c=MENU.find(m=>m.id===id);track('select_content',{content_type:'category',item_id:id,category:c?c.name:id})};
-waBtn.addEventListener('click',()=>{const pr=problems();
+waBtn.addEventListener('click',e=>{const pr=problems();
   if(pr){track('order_form_error',{reason:pr});return}
-  const v=cartTotal();
-  track('generate_lead',{value_iqd:v,order_type:type,items_count:Object.values(cart).reduce((s,x)=>s+x.q,0)});
-  track('whatsapp_order',{value_iqd:v,order_type:type,items:cartItems()});
-  try{if(window.clarity){clarity('set','order_type',type);clarity('upgrade','whatsapp_order')}}catch(e){}
+  e.preventDefault();
+  const url=waBtn.href, v=cartTotal(), area=(type==='توصيل'&&fArea.value)||'';
+  let done=false; const goWA=()=>{if(done)return;done=true;location.href=url};
+  try{if(window.clarity){clarity('set','order_type',type);if(area)clarity('set','area',area);clarity('upgrade','whatsapp_order')}}catch(err){}
+  track('generate_lead',{value_iqd:v,order_type:type,area,items_count:Object.values(cart).reduce((s,x)=>s+x.q,0),transport_type:'beacon'});
+  try{if(window.gtag)gtag('event','whatsapp_order',{value_iqd:v,order_type:type,area,items:cartItems(),transport_type:'beacon',event_callback:goWA})}catch(err){}
+  try{if(window.clarity)clarity('event','whatsapp_order')}catch(err){}
+  setTimeout(goWA,700);
 });
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('click',()=>track('phone_call',{location:'footer'})));
 </script>
