@@ -208,8 +208,9 @@ window.AREESHA_CLARITY_ID='zoc3clfli2';   // Microsoft Clarity Project ID
 .pact{padding:14px;display:grid;gap:8px}
 .padd{border:0;border-radius:16px;background:var(--fire);color:#fff;font-weight:700;font-size:18px;padding:15px;display:flex;justify-content:center;gap:10px;align-items:center;box-shadow:0 12px 28px rgba(255,74,23,.4)}
 .padd b{font-family:'Lalezar';font-weight:400;font-size:22px}
-.px{position:absolute;top:12px;left:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(18,13,10,.75);color:#fff;font-family:'Lalezar';font-size:20px;display:grid;place-items:center}
-.px[disabled]{opacity:.85}
+.pxw{position:absolute;top:12px;left:12px;display:flex;gap:8px;align-items:center}
+.pcd{width:42px;height:42px;border-radius:50%;background:rgba(18,13,10,.75);color:var(--ember);font-family:'Lalezar';font-size:20px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--ember)}
+.px{width:42px;height:42px;border-radius:50%;border:0;background:rgba(18,13,10,.75);color:#fff;font-family:'Lalezar';font-size:20px;display:grid;place-items:center}
 .px svg{width:18px;height:18px}
 .it .tx{flex:1;min-width:0}
 .it h4{font-size:16.5px;font-weight:700;line-height:1.4}
@@ -241,7 +242,7 @@ window.AREESHA_CLARITY_ID='zoc3clfli2';   // Microsoft Clarity Project ID
 </style>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="عرض صينية العائلة">
   <div class="pbox">
-    <button class="px" id="px" disabled aria-label="إغلاق">3</button>
+    <div class="pxw"><button class="px" id="px" aria-label="إغلاق"></button><span class="pcd" id="pcd">3</span></div>
     <img src="img/offer_family.jpg" alt="صينية العائلة 30 ألف، التوصيل مجاني">
     <div class="pact"><button class="padd" id="padd">أضف للسلة <b>30,000 د.ع</b></button></div>
   </div>
@@ -507,14 +508,15 @@ const _open=openCart;openCart=function(){_open();track('view_cart',{value_iqd:ca
   const pop=document.getElementById('pop'),px=document.getElementById('px');
   let seen=false;try{seen=sessionStorage.getItem('areesha_offer')==='1'}catch(e){}
   if(seen)return;
-  const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  function close(how){pop.classList.remove('show');document.body.style.overflow='';try{sessionStorage.setItem('areesha_offer','1')}catch(e){}track('offer_popup_'+how,{item_name:OFFER})}
+  const pcd=document.getElementById('pcd');let t;
+  px.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function close(how){clearInterval(t);if(!pop.classList.contains('show'))return;pop.classList.remove('show');document.body.style.overflow='';try{sessionStorage.setItem('areesha_offer','1')}catch(e){}track('offer_popup_'+how,{item_name:OFFER})}
   setTimeout(()=>{
     pop.classList.add('show');document.body.style.overflow='hidden';track('offer_popup_view',{item_name:OFFER});
-    let n=3;const t=setInterval(()=>{n--;if(n>0){px.textContent=n}else{clearInterval(t);px.disabled=false;px.innerHTML=X}},1000);
+    let n=3;t=setInterval(()=>{n--;if(n>0)pcd.textContent=n;else close('auto')},1000);
   },900);
-  px.addEventListener('click',()=>{if(!px.disabled)close('close')});
-  pop.addEventListener('click',e=>{if(e.target===pop&&!px.disabled)close('close')});
+  px.addEventListener('click',()=>close('close'));
+  pop.addEventListener('click',e=>{if(e.target===pop)close('close')});
   document.getElementById('padd').addEventListener('click',()=>{add(encodeURIComponent(OFFER),30000);close('add')});
 })();
 const _go=go;go=function(id){_go(id);const c=MENU.find(m=>m.id===id);track('select_content',{content_type:'category',item_id:id,category:c?c.name:id})};
