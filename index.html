@@ -67,14 +67,18 @@ window.AREESHA_CLARITY_ID='zoc3clfli2';   // Microsoft Clarity Project ID
 .cartpill.bump{animation:bump .45s}
 @keyframes bump{30%{transform:scale(1.15)}60%{transform:scale(.95)}}
 .cartpill svg{width:18px;height:18px}
+.tbtns{display:flex;gap:8px;align-items:center}
+.offpill{background:var(--ember);color:var(--ink);border:0;border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;display:flex;gap:5px;align-items:center;animation:glow 2.2s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,178,30,.18)}}
 </style>
 <header class="top">
   <div class="top-in">
     <a href="#home" aria-label="مطعم العريشة"><img src="img/logo_cream.png" alt="مطعم العريشة"></a>
+    <div class="tbtns"><button class="offpill" onclick="go('offers')">عروض <span>🔥</span></button>
     <button class="cartpill" id="cartPill" onclick="openCart()" aria-label="السلة">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
       السلة <span class="n" id="topCount">0</span>
-    </button>
+    </button></div>
   </div>
 </header>
 
@@ -188,6 +192,25 @@ window.AREESHA_CLARITY_ID='zoc3clfli2';   // Microsoft Clarity Project ID
 .it:hover{transform:translateY(-2px)}
 .it .th{width:86px;height:86px;border-radius:16px;overflow:hidden;flex:0 0 auto}
 .it .th img{width:100%;height:100%;object-fit:cover}
+.feat{grid-column:1/-1;background:var(--card);border-radius:26px;overflow:hidden;display:grid;box-shadow:0 0 0 3px var(--ember),0 14px 30px rgba(18,13,10,.12)}
+@media(min-width:700px){.feat{grid-template-columns:1fr 1fr;align-items:center}}
+.fimg{position:relative}.fimg img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.fb{display:inline-block;background:var(--ember);color:var(--ink);font-weight:700;font-size:13px;border-radius:10px;padding:4px 10px;margin-bottom:8px}
+.ftx{padding:16px 18px 18px}.ftx h4{font-family:'Lalezar';font-weight:400;font-size:30px;line-height:1.1}
+.ftx .s{font-size:14px;color:var(--muted);line-height:1.8;margin-top:6px}
+.frow{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.frow .p{font-family:'Lalezar';font-size:30px;color:var(--fire)}
+.pop{position:fixed;inset:0;z-index:90;background:rgba(10,7,5,.78);backdrop-filter:blur(4px);display:none;place-items:center;padding:18px}
+.pop.show{display:grid;animation:fin .3s}
+@keyframes fin{from{opacity:0}}
+.pbox{position:relative;width:min(420px,100%);background:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:pin .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pin{from{transform:scale(.85)}}
+.pbox img{width:100%;display:block;max-height:68vh;object-fit:cover;object-position:top}
+.pact{padding:14px;display:grid;gap:8px}
+.padd{border:0;border-radius:16px;background:var(--fire);color:#fff;font-weight:700;font-size:18px;padding:15px;display:flex;justify-content:center;gap:10px;align-items:center;box-shadow:0 12px 28px rgba(255,74,23,.4)}
+.padd b{font-family:'Lalezar';font-weight:400;font-size:22px}
+.px{position:absolute;top:12px;left:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(18,13,10,.75);color:#fff;font-family:'Lalezar';font-size:20px;display:grid;place-items:center}
+.px[disabled]{opacity:.85}
+.px svg{width:18px;height:18px}
 .it .tx{flex:1;min-width:0}
 .it h4{font-size:16.5px;font-weight:700;line-height:1.4}
 .it .s{font-size:12.5px;color:var(--muted);font-weight:500}
@@ -216,6 +239,13 @@ window.AREESHA_CLARITY_ID='zoc3clfli2';   // Microsoft Clarity Project ID
 .pc.sel{background:var(--fire)}.pc.sel .k{color:#fff}.pc.sel .q{background:#fff;color:var(--fire)}
 .pcs-t{font-weight:700;font-size:15px;margin-top:22px;color:var(--muted)}
 </style>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="عرض صينية العائلة">
+  <div class="pbox">
+    <button class="px" id="px" disabled aria-label="إغلاق">3</button>
+    <img src="img/offer_family.jpg" alt="صينية العائلة 30 ألف، التوصيل مجاني">
+    <div class="pact"><button class="padd" id="padd">أضف للسلة <b>30,000 د.ع</b></button></div>
+  </div>
+</div>
 <section class="menu" id="menu">
   <nav class="chips" aria-label="الأقسام"><div class="chips-in" id="chips"></div></nav>
   <div class="wrap" id="cats"></div>
@@ -312,7 +342,10 @@ window.AREESHA_CLARITY_ID='zoc3clfli2';   // Microsoft Clarity Project ID
 const WA='9647811144842', CUR='د.ع';
 const N=v=>v.toLocaleString('en-US');
 // Prices: official "منيو سفري" images, version sent 4 Dec 2026.
+const OFFER='صينية العائلة';
 const MENU=[
+ {id:'offers',name:'عروض 🔥',items:[
+  {n:OFFER,s:'كباب لحم، كباب دجاج، تكة دجاج، دجاج مسحب، أجنحة، فنكر، مقبلات وخبز',p:30000,img:'offer_family',feat:'التوصيل مجاني'}]},
  {id:'tanoor',name:'دجاج بالتنور',items:[
   {n:'نص دجاجة',s:'بدون تمن',p:9000,img:'chicken_box'},
   {n:'نص دجاجة + تمن',p:12000,img:'chicken_box'},
@@ -380,6 +413,7 @@ function ctl(k,p){const q=cart[k]?cart[k].q:0,e=encodeURIComponent(k);
           :`<button class="plus" aria-label="أضف" onclick="add('${e}',${p})">${PLUS}</button>`}
 
 function row(i){
+  if(i.feat){const k=key(i.n,i.s?'':'');return `<div class="feat rv"><div class="fimg"><img src="img/${i.img}.jpg" alt="${i.n}" loading="lazy"></div><div class="ftx"><span class="fb">${i.feat}</span><h4>${i.n}</h4><div class="s">${i.s}</div><div class="frow"><div class="p">${N(i.p)}<span class="cur">${CUR}</span></div><div data-k="${encodeURIComponent(i.n)}" data-p="${i.p}">${ctl(i.n,i.p)}</div></div></div></div>`}
   const th=i.img?`<div class="th"><img src="img/${i.img}.jpg" alt="" loading="lazy"></div>`:'';
   if(i.o) return `<div class="it rv">${th}<div class="tx"><h4>${i.n}</h4><div class="opts">${i.o.map(([l,p])=>{const k=key(i.n,l);return `<button class="op" data-ok="${encodeURIComponent(k)}" onclick="add('${encodeURIComponent(k)}',${p})"><span class="q"></span>${l}<b>${N(p)}</b></button>`}).join('')}</div></div></div>`;
   const k=key(i.n,i.s);
@@ -414,6 +448,7 @@ function refresh(){
   const es=Object.entries(cart);
   items.innerHTML=es.length?es.map(([k,x])=>{const e=encodeURIComponent(k);return `<div class="ci"><div class="tx"><h5>${k}</h5><div class="u">${N(x.p)} × ${x.q}</div></div><div class="lt">${N(x.p*x.q)}</div><div class="stp"><button onclick="add('${e}',${x.p})">+</button><span>${x.q}</span><button onclick="sub('${e}')">−</button></div></div>`}).join(''):'<div class="empty">السلة فارغة — اختار من المنيو</div>';
   form.style.display=es.length?'grid':'none';
+  dnote.lastChild.textContent=cart[OFFER]?(es.length===1?'التوصيل مجاني لصينية العائلة':'صينية العائلة توصيلها مجاني، والباقي يُضاف سعر التوصيل حسب المنطقة'):'يُضاف سعر التوصيل حسب المنطقة';
   buildWA();
 }
 
@@ -428,12 +463,13 @@ function problems(){
   if(type==='توصيل'&&!fAddr.value.trim())return'اكتب عنوان التوصيل';
   return'';
 }
+function dlv(){const ks=Object.keys(cart);if(!cart[OFFER])return' + التوصيل حسب المنطقة';return ks.length===1?' (التوصيل مجاني)':' + التوصيل حسب المنطقة (صينية العائلة توصيلها مجاني)'}
 function buildWA(){
   const pr=problems();waBtn.classList.toggle('off',!!pr);if(!pr)err.style.display='none';
   const tot=Object.values(cart).reduce((s,x)=>s+x.q*x.p,0);
   let m='*طلب جديد — مطعم العريشة*\n\n';
   Object.entries(cart).forEach(([k,x])=>{m+=`• ${k} × ${x.q} = ${N(x.p*x.q)} ${CUR}\n`});
-  m+=`\n*المجموع: ${N(tot)} ${CUR}*${type==='توصيل'?' + التوصيل حسب المنطقة':''}\n\nنوع الطلب: ${type}\nالاسم: ${fName.value.trim()}\nالموبايل: ${fPhone.value.trim()}\n`;
+  m+=`\n*المجموع: ${N(tot)} ${CUR}*${type==='توصيل'?dlv():''}\n\nنوع الطلب: ${type}\nالاسم: ${fName.value.trim()}\nالموبايل: ${fPhone.value.trim()}\n`;
   if(type==='توصيل'&&fArea.value)m+=`المنطقة: ${fArea.value}\n`;
   if(type==='توصيل')m+=`العنوان: ${fAddr.value.trim()}\n`;
   if(fNote.value.trim())m+=`ملاحظات: ${fNote.value.trim()}\n`;
@@ -467,6 +503,20 @@ const cartItems=()=>Object.entries(cart).map(([k,x])=>({item_name:k,price:x.p,qu
 const _add=add;add=function(e,p){_add(e,p);const k=decodeURIComponent(e);track('add_to_cart',{value_iqd:p,items:[{item_name:k,price:p,quantity:1}]})};
 const _sub=sub;sub=function(e){const k=decodeURIComponent(e),p=cart[k]?cart[k].p:0;_sub(e);track('remove_from_cart',{value_iqd:p,items:[{item_name:k,price:p,quantity:1}]})};
 const _open=openCart;openCart=function(){_open();track('view_cart',{value_iqd:cartTotal(),items:cartItems()})};
+(function(){
+  const pop=document.getElementById('pop'),px=document.getElementById('px');
+  let seen=false;try{seen=sessionStorage.getItem('areesha_offer')==='1'}catch(e){}
+  if(seen)return;
+  const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function close(how){pop.classList.remove('show');document.body.style.overflow='';try{sessionStorage.setItem('areesha_offer','1')}catch(e){}track('offer_popup_'+how,{item_name:OFFER})}
+  setTimeout(()=>{
+    pop.classList.add('show');document.body.style.overflow='hidden';track('offer_popup_view',{item_name:OFFER});
+    let n=3;const t=setInterval(()=>{n--;if(n>0){px.textContent=n}else{clearInterval(t);px.disabled=false;px.innerHTML=X}},1000);
+  },900);
+  px.addEventListener('click',()=>{if(!px.disabled)close('close')});
+  pop.addEventListener('click',e=>{if(e.target===pop&&!px.disabled)close('close')});
+  document.getElementById('padd').addEventListener('click',()=>{add(encodeURIComponent(OFFER),30000);close('add')});
+})();
 const _go=go;go=function(id){_go(id);const c=MENU.find(m=>m.id===id);track('select_content',{content_type:'category',item_id:id,category:c?c.name:id})};
 waBtn.addEventListener('click',e=>{const pr=problems();
   if(pr){track('order_form_error',{reason:pr});return}
