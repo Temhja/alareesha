@@ -578,7 +578,7 @@ function track(name,params){
 const cartTotal=()=>Object.values(cart).reduce((s,x)=>s+x.q*x.p,0);
 // Meta Pixel: values sent in USD (converted from IQD), item names as content_ids
 function meta(ev,iqd,items,extra){try{if(!window.fbq)return;const o=Object.assign({currency:'USD',value:Math.round((iqd||0)/(window.AREESHA_USD_RATE||1680)*100)/100},extra||{});
-  if(items&&items.length){o.content_ids=items.map(i=>i.item_name);o.contents=items.map(i=>({id:i.item_name,quantity:i.quantity,item_price:i.price}));o.content_type='product';o.num_items=items.reduce((s,i)=>s+i.quantity,0)}
+  if(items&&items.length){o.content_ids=items.map(i=>i.item_name);o.contents=items.map(i=>({id:i.item_name,quantity:i.quantity,item_price:Math.round(i.price/(window.AREESHA_USD_RATE||1680)*100)/100,value_iqd:i.price}));o.content_type='product';o.num_items=items.reduce((s,i)=>s+i.quantity,0)}
   fbq('track',ev,o)}catch(e){}}
 const cartItems=()=>Object.entries(cart).map(([k,x])=>({item_name:k,price:x.p,quantity:x.q}));
 const _add=add;add=function(e,p){_add(e,p);const k=decodeURIComponent(e);track('add_to_cart',{value_iqd:p,items:[{item_name:k,price:p,quantity:1}]});meta('AddToCart',p,[{item_name:k,price:p,quantity:1}])};
