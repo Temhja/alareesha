@@ -262,7 +262,9 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
 .pc .l{font-size:12px;font-weight:600;opacity:.7}
 .pc .pp{font-family:'Lalezar';font-size:17px;margin-top:4px}
 .pc.sel{background:var(--fire)}.pc.sel .k{color:#fff}.pc.sel .q{background:#fff;color:var(--fire)}
-.pcs-t{font-weight:700;font-size:15px;margin-top:22px;color:var(--muted)}
+.pcs-t{font-weight:700;font-size:15px;margin-top:22px;color:var(--muted)}.pcs-t small{font-weight:500;font-size:12px}
+.pcs-sel{display:none;margin-top:10px;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px;font-size:14px}.pcs-sel.show{display:flex}
+.clr{margin-inline-start:auto;margin-inline-end:10px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:600;font-family:inherit}
 </style>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="عرض مسكوف الأربعاء، التوصيل مجاني">
   <div class="pbox">
@@ -402,7 +404,7 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
 <button class="cbar" id="cbar" onclick="openCart()"><span class="l"><span class="n" id="cCount">0</span>كمّل طلبك</span><span class="t" id="cTotal">0</span></button>
 <div class="shade" id="shade" onclick="closeCart()"></div>
 <div class="sheet" id="sheet" role="dialog" aria-label="السلة">
-  <div class="sh-h"><h3>طلبك</h3><button class="x" onclick="closeCart()" aria-label="إغلاق">✕</button></div>
+  <div class="sh-h"><h3>طلبك</h3><button class="clr" id="clrBtn" onclick="clearCart()">فرّغ السلة</button><button class="x" onclick="closeCart()" aria-label="إغلاق">✕</button></div>
   <div class="sh-b">
     <div id="items"></div>
     <div class="form" id="form">
@@ -504,8 +506,8 @@ const FREE=[
 const key=(n,o)=>o?n+' — '+o:n;
 const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>';
-try{Object.assign(cart,JSON.parse(localStorage.getItem('areesha_cart')||'{}'))}catch(e){}
-function save(){try{localStorage.setItem('areesha_cart',JSON.stringify(cart))}catch(e){}}
+try{const sv=JSON.parse(localStorage.getItem('areesha_cart')||'{}');if(sv&&sv.t&&sv.c){if(Date.now()-sv.t<3*36e5)Object.assign(cart,sv.c)}}catch(e){}
+function save(){try{localStorage.setItem('areesha_cart',JSON.stringify({t:Date.now(),c:cart}))}catch(e){}}
 
 function ctl(k,p){const q=cart[k]?cart[k].q:0,e=encodeURIComponent(k);
   return q?`<div class="stp"><button onclick="add('${e}',${p})" aria-label="زيادة">+</button><span>${q}</span><button onclick="sub('${e}')" aria-label="نقصان">−</button></div>`
@@ -530,24 +532,28 @@ function render(){
     return `<section class="cat" id="c-${c.id}">
       <div class="cat-h rv"><span class="no">${String(i+1).padStart(2,'0')}</span><h2>${c.name}${c.note?`<span class="note">${c.note}</span>`:''}</h2><span class="cnt">${count} أصناف</span></div>
       <div class="grid">${c.items.map(row).join('')}</div>
-      ${c.pieces?`<div class="pcs-t rv">للعزايم: اختار عدد القطع</div><div class="pcs">${c.pieces.map(([n,p])=>{const k=key('قوزي',n+(n<=10?' قطع':' قطعة'));return `<button class="pc rv" data-pk="${encodeURIComponent(k)}" onclick="add('${encodeURIComponent(k)}',${p})"><span class="q"></span><div class="k">${n}</div><div class="l">${n<=10?'قطع':'قطعة'}</div><div class="pp">${N(p)}</div></button>`}).join('')}</div>`:''}
+      ${c.pieces?`<div class="pcs-t rv">للعزايم: اختار عدد القطع <small>(تختار وحدة، ودوسها مرة ثانية تنشال)</small></div><div class="pcs-sel" id="pcsSel"></div><div class="pcs">${c.pieces.map(([n,p])=>{const k=key('قوزي',n+(n<=10?' قطع':' قطعة'));return `<button class="pc rv" data-pk="${encodeURIComponent(k)}" onclick="pick('${encodeURIComponent(k)}',${p})"><span class="q"></span><div class="k">${n}</div><div class="l">${n<=10?'قطع':'قطعة'}</div><div class="pp">${N(p)}</div></button>`}).join('')}</div>`:''}
     </section>`}).join('');
   document.getElementById('fgr').innerHTML=FREE.map(f=>{const t=f.day===BDAY||!f.day;return `<div class="fd rv${f.day&&t?' today':''}"><span class="dy">${f.day&&t?'اليوم ✓ ':''}${f.d}</span><h3>${f.t}</h3><p>${f.s}</p><button type="button" onclick="${f.act}">${f.b}</button></div>`}).join('');
   observe(); refresh();
 }
 
 function add(e,p){const k=decodeURIComponent(e);if(!cart[k])cart[k]={p,q:0};cart[k].q++;save();refresh();if(!sheet.classList.contains('show'))toast('انضاف للسلة: '+k);const c=document.getElementById('cartPill');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+const PKEY=k=>/^قوزي — \d+ قط/.test(k);
+function pick(e,p){const k=decodeURIComponent(e),had=!!cart[k];Object.keys(cart).forEach(x=>{if(PKEY(x))delete cart[x]});if(had){save();refresh();toast('انشال من السلة: '+k);return}add(e,p)}
+function clearCart(){Object.keys(cart).forEach(x=>delete cart[x]);save();refresh()}
 function sub(e){const k=decodeURIComponent(e);if(!cart[k])return;if(--cart[k].q<=0)delete cart[k];save();refresh()}
 
 function refresh(){
   document.querySelectorAll('[data-k]').forEach(el=>{el.innerHTML=ctl(decodeURIComponent(el.dataset.k),+el.dataset.p)});
   document.querySelectorAll('[data-ok],[data-pk]').forEach(el=>{const k=decodeURIComponent(el.dataset.ok||el.dataset.pk),q=cart[k]?cart[k].q:0;el.classList.toggle('sel',q>0);el.querySelector('.q').textContent=q});
+  {const ps=document.getElementById('pcsSel');if(ps){const pk=Object.keys(cart).find(PKEY);ps.innerHTML=pk?`<span>اختيارك: <b>${pk.replace('قوزي — ','')}</b> × ${cart[pk].q} = ${N(cart[pk].p*cart[pk].q)} ${CUR}</span><div class="stp"><button onclick="add('${encodeURIComponent(pk)}',${cart[pk].p})" aria-label="زيادة">+</button><span>${cart[pk].q}</span><button onclick="sub('${encodeURIComponent(pk)}')" aria-label="نقصان">−</button></div>`:'';ps.classList.toggle('show',!!pk)}}
   const v=Object.values(cart),cnt=v.reduce((s,x)=>s+x.q,0),tot=v.reduce((s,x)=>s+x.q*x.p,0);
   topCount.textContent=cnt;cCount.textContent=cnt;cTotal.textContent=N(tot)+' '+CUR;sTotal.textContent=N(tot)+' '+CUR;
   cbar.classList.toggle('show',cnt>0);
   const es=Object.entries(cart);
   items.innerHTML=es.length?es.map(([k,x])=>{const e=encodeURIComponent(k);return `<div class="ci"><div class="tx"><h5>${k}</h5><div class="u">${N(x.p)} × ${x.q}</div></div><div class="lt">${N(x.p*x.q)}</div><div class="stp"><button onclick="add('${e}',${x.p})">+</button><span>${x.q}</span><button onclick="sub('${e}')">−</button></div></div>`}).join(''):'<div class="empty">السلة فارغة — اختار من المنيو</div>';
-  form.style.display=es.length?'grid':'none';
+  form.style.display=es.length?'grid':'none';clrBtn.style.display=es.length?'':'none';
   {const fr=allFree(es.map(([k])=>k))?es.length:es.filter(([k])=>isFree(k)).length;dnote.lastChild.textContent=!fr?'يُضاف سعر التوصيل حسب المنطقة':fr===es.length?'التوصيل مجاني لطلبك 🎉':'بعض الأكلات توصيلها مجاني، والباقي يُضاف سعر التوصيل حسب المنطقة'}
   buildWA();
 }
