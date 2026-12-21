@@ -272,7 +272,7 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
       <span class="pday" id="pday">كل يوم أربعاء</span>
       <h3>مسكوف الأربعاء</h3>
       <div class="pfree">التوصيل مجاني</div>
-      <p>كارب مسكوف مشوي، يوصلك حار لباب البيت بكل بغداد، وبلا أجور توصيل.</p>
+      <p>اطلب مسكوف كارب، وتوصيل طلبك كله يصير مجاني لكل بغداد، حتى لو ضفت وياه أكلات ثانية.</p>
       <div class="psz"><span>2.5 كيلو <b>35,000</b></span><span>3 كيلو <b>40,000</b></span></div>
     </div>
     <div class="pact"><button class="padd" id="padd">اطلب المسكوف</button></div>
@@ -434,7 +434,7 @@ const OFFER='صينية العائلة';
 const MENU=[
  {id:'offers',name:'عروض 🔥',items:[
   {n:OFFER,s:'كباب لحم، كباب دجاج، تكة دجاج، دجاج مسحب، أجنحة، فنكر، مقبلات وخبز',p:30000,img:'offer_family',feat:'التوصيل مجاني'},
-  {n:'مسكوف كارب',s:'🛵 التوصيل مجاني كل يوم أربعاء',img:'masgouf',o:[['2.5 كيلو',35000],['3 كيلو',40000]]},
+  {n:'مسكوف كارب',s:'🛵 كل أربعاء: اطلب مسكوف ويصير توصيل طلبك كله مجاني',img:'masgouf',o:[['2.5 كيلو',35000],['3 كيلو',40000]]},
   {n:'صاج شاورما دجاج',p:5000},
   {n:'شاورما دجاج',s:'صمون فرنسي',p:4000},
   {n:'أجنحة مشوية 35 قطعة',s:'مع تمن أحمر وخبز ومقبلات',p:16000},
@@ -494,10 +494,12 @@ const cart={};
 // Business day: the kitchen closes at 1 AM, so orders before 5 AM count for the day before.
 const BDAY=(()=>{const d=new Date(Date.now()-5*36e5);try{return d.toLocaleString('en-US',{timeZone:'Asia/Baghdad',weekday:'short'})}catch(e){return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]}})();
 const TANOOR=['نص دجاجة — بدون تمن','نص دجاجة + تمن','دجاجة كاملة','صينية دجاج','دجاجة ونص'];
+// Wednesday: any order that has masgouf gets free delivery on the whole order.
+function allFree(ks){return BDAY==='Wed'&&ks.some(k=>k.indexOf('مسكوف كارب')===0)}
 function isFree(k){return k===OFFER||(BDAY==='Wed'&&k.indexOf('مسكوف كارب')===0)||(BDAY==='Sun'&&TANOOR.indexOf(k)>-1)}
 const FREE=[
  {d:'كل يوم',day:'',t:'صينية العائلة',s:'كباب لحم، كباب دجاج، تكة، دجاج مسحب، أجنحة، فنكر، مقبلات وخبز · 30,000 د.ع',b:'أضف للسلة',act:"add(encodeURIComponent(OFFER),30000)"},
- {d:'كل أربعاء',day:'Wed',t:'السمك المشوي',s:'مسكوف كارب، التوصيل مجاني كل يوم أربعاء',b:'شوف الأسماك',act:"go('fish')"},
+ {d:'كل أربعاء',day:'Wed',t:'السمك المشوي',s:'كل أربعاء، أي طلب بيه مسكوف كارب توصيله كله مجاني، حتى لو طلبت وياه أكلات ثانية',b:'شوف الأسماك',act:"go('fish')"},
  {d:'كل أحد',day:'Sun',t:'دجاج التنور',s:'نص دجاجة، دجاجة كاملة، صواني الدجاج، التوصيل مجاني كل يوم أحد',b:'شوف الدجاج',act:"go('tanoor')"}];
 const key=(n,o)=>o?n+' — '+o:n;
 const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
@@ -546,7 +548,7 @@ function refresh(){
   const es=Object.entries(cart);
   items.innerHTML=es.length?es.map(([k,x])=>{const e=encodeURIComponent(k);return `<div class="ci"><div class="tx"><h5>${k}</h5><div class="u">${N(x.p)} × ${x.q}</div></div><div class="lt">${N(x.p*x.q)}</div><div class="stp"><button onclick="add('${e}',${x.p})">+</button><span>${x.q}</span><button onclick="sub('${e}')">−</button></div></div>`}).join(''):'<div class="empty">السلة فارغة — اختار من المنيو</div>';
   form.style.display=es.length?'grid':'none';
-  {const fr=es.filter(([k])=>isFree(k)).length;dnote.lastChild.textContent=!fr?'يُضاف سعر التوصيل حسب المنطقة':fr===es.length?'التوصيل مجاني لطلبك 🎉':'بعض الأكلات توصيلها مجاني، والباقي يُضاف سعر التوصيل حسب المنطقة'}
+  {const fr=allFree(es.map(([k])=>k))?es.length:es.filter(([k])=>isFree(k)).length;dnote.lastChild.textContent=!fr?'يُضاف سعر التوصيل حسب المنطقة':fr===es.length?'التوصيل مجاني لطلبك 🎉':'بعض الأكلات توصيلها مجاني، والباقي يُضاف سعر التوصيل حسب المنطقة'}
   buildWA();
 }
 
@@ -561,7 +563,7 @@ function problems(){
   if(type==='توصيل'&&!fAddr.value.trim())return'اكتب عنوان التوصيل';
   return'';
 }
-function dlv(){const ks=Object.keys(cart),f=ks.filter(isFree);if(!f.length)return' + التوصيل حسب المنطقة';return f.length===ks.length?' (التوصيل مجاني)':' + التوصيل حسب المنطقة ('+f.join('، ')+': توصيلها مجاني)'}
+function dlv(){const ks=Object.keys(cart),f=allFree(ks)?ks:ks.filter(isFree);if(!f.length)return' + التوصيل حسب المنطقة';return f.length===ks.length?' (التوصيل مجاني)':' + التوصيل حسب المنطقة ('+f.join('، ')+': توصيلها مجاني)'}
 function buildWA(){
   const pr=problems();waBtn.classList.toggle('off',!!pr);if(!pr)err.style.display='none';
   const tot=Object.values(cart).reduce((s,x)=>s+x.q*x.p,0);
