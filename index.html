@@ -220,6 +220,16 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
 .pact{padding:14px;display:grid;gap:8px}
 .padd{border:0;border-radius:16px;background:var(--fire);color:#fff;font-weight:700;font-size:18px;padding:15px;display:flex;justify-content:center;gap:10px;align-items:center;box-shadow:0 12px 28px rgba(255,74,23,.4)}
 .padd b{font-family:'Lalezar';font-weight:400;font-size:22px}
+.pbox .pimg{aspect-ratio:700/202;max-height:none;object-position:center}
+.pmsg{padding:16px 18px 0;color:var(--cream);text-align:center}
+.pday{display:inline-block;background:rgba(255,255,255,.08);color:var(--ember);font-weight:700;font-size:13px;border-radius:10px;padding:4px 12px;box-shadow:inset 0 0 0 1px var(--ember)}
+.pday.now{background:var(--wa);color:#fff;box-shadow:none}
+.pmsg h3{font-family:'Lalezar';font-weight:400;font-size:44px;line-height:1.05;margin-top:10px}
+.pfree{display:inline-block;margin-top:8px;background:var(--ember);color:var(--ink);font-family:'Lalezar';font-size:26px;line-height:1;border-radius:14px;padding:9px 18px 6px;transform:rotate(-2deg)}
+.pmsg p{font-size:14.5px;line-height:1.8;opacity:.85;margin-top:12px}
+.psz{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.psz span{font-size:13px;font-weight:600;border-radius:12px;padding:6px 12px;background:rgba(255,255,255,.07)}
+.psz b{font-family:'Lalezar';font-weight:400;font-size:17px;color:var(--ember);margin-inline-start:4px}
 .pxw{position:absolute;top:12px;left:12px;display:flex;gap:8px;align-items:center}
 .pcd{width:42px;height:42px;border-radius:50%;background:rgba(18,13,10,.75);color:var(--ember);font-family:'Lalezar';font-size:20px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--ember)}
 .px{width:42px;height:42px;border-radius:50%;border:0;background:rgba(18,13,10,.75);color:#fff;font-family:'Lalezar';font-size:20px;display:grid;place-items:center}
@@ -252,11 +262,18 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
 .pc.sel{background:var(--fire)}.pc.sel .k{color:#fff}.pc.sel .q{background:#fff;color:var(--fire)}
 .pcs-t{font-weight:700;font-size:15px;margin-top:22px;color:var(--muted)}
 </style>
-<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="عرض صينية العائلة">
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="عرض مسكوف الأربعاء، التوصيل مجاني">
   <div class="pbox">
     <div class="pxw"><button class="px" id="px" aria-label="إغلاق"></button><span class="pcd" id="pcd">3</span></div>
-    <img src="img/offer_family.jpg" alt="صينية العائلة 30 ألف، التوصيل مجاني">
-    <div class="pact"><button class="padd" id="padd">أضف للسلة <b>30,000 د.ع</b></button></div>
+    <img class="pimg" src="img/masgouf.jpg" alt="سمك مسكوف كارب مشوي">
+    <div class="pmsg">
+      <span class="pday" id="pday">كل يوم أربعاء</span>
+      <h3>مسكوف الأربعاء</h3>
+      <div class="pfree">التوصيل مجاني</div>
+      <p>كارب مسكوف مشوي، يوصلك حار لباب البيت بكل بغداد، وبلا أجور توصيل.</p>
+      <div class="psz"><span>2.5 كيلو <b>35,000</b></span><span>3 كيلو <b>40,000</b></span></div>
+    </div>
+    <div class="pact"><button class="padd" id="padd">اطلب المسكوف</button></div>
   </div>
 </div>
 <section class="menu" id="menu">
@@ -471,7 +488,8 @@ const TILES=[
  {no:'03',t:'مشاوي فحم',s:'كباب، تكة، معلاك — بالنفر لو بالشيش',img:'kebab_plate',go:'grill'}];
 
 const cart={};
-const BDAY=(()=>{try{return new Date().toLocaleString('en-US',{timeZone:'Asia/Baghdad',weekday:'short'})}catch(e){return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()]}})();
+// Business day: the kitchen closes at 1 AM, so orders before 5 AM count for the day before.
+const BDAY=(()=>{const d=new Date(Date.now()-5*36e5);try{return d.toLocaleString('en-US',{timeZone:'Asia/Baghdad',weekday:'short'})}catch(e){return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]}})();
 const TANOOR=['نص دجاجة — بدون تمن','نص دجاجة + تمن','دجاجة كاملة','صينية دجاج','دجاجة ونص'];
 function isFree(k){return k===OFFER||(BDAY==='Wed'&&k.indexOf('مسكوف كارب')===0)||(BDAY==='Sun'&&TANOOR.indexOf(k)>-1)}
 const FREE=[
@@ -608,16 +626,18 @@ const _open=openCart;openCart=function(){_open();track('view_cart',{value_iqd:ca
   const pop=document.getElementById('pop'),px=document.getElementById('px');
   let seen=false;try{seen=sessionStorage.getItem('areesha_offer')==='1'}catch(e){}
   if(seen)return;
-  const pcd=document.getElementById('pcd');let t;
+  const pcd=document.getElementById('pcd'),POP='مسكوف الأربعاء';let t;
+  if(BDAY==='Wed'){const pd=document.getElementById('pday');pd.textContent='اليوم الأربعاء ✓';pd.classList.add('now')}
+  else document.getElementById('padd').textContent='شوف المسكوف';
   px.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  function close(how){clearInterval(t);if(!pop.classList.contains('show'))return;pop.classList.remove('show');document.body.style.overflow='';try{sessionStorage.setItem('areesha_offer','1')}catch(e){}track('offer_popup_'+how,{item_name:OFFER})}
+  function close(how){clearInterval(t);if(!pop.classList.contains('show'))return;pop.classList.remove('show');document.body.style.overflow='';try{sessionStorage.setItem('areesha_offer','1')}catch(e){}track('offer_popup_'+how,{item_name:POP})}
   setTimeout(()=>{
-    pop.classList.add('show');document.body.style.overflow='hidden';track('offer_popup_view',{item_name:OFFER});
+    pop.classList.add('show');document.body.style.overflow='hidden';track('offer_popup_view',{item_name:POP});
     let n=3;t=setInterval(()=>{n--;if(n>0)pcd.textContent=n;else close('auto')},1000);
   },900);
   px.addEventListener('click',()=>close('close'));
   pop.addEventListener('click',e=>{if(e.target===pop)close('close')});
-  document.getElementById('padd').addEventListener('click',()=>{add(encodeURIComponent(OFFER),30000);close('add')});
+  document.getElementById('padd').addEventListener('click',()=>{close('add');go('fish')});
 })();
 const _go=go;go=function(id){_go(id);const c=MENU.find(m=>m.id===id);track('select_content',{content_type:'category',item_id:id,category:c?c.name:id});meta('ViewContent',0,null,{content_category:c?c.name:id})};
 waBtn.addEventListener('click',e=>{const pr=problems();
