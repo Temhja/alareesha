@@ -387,6 +387,7 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
 .form input,.form textarea{width:100%;font-family:inherit;font-size:15.5px;padding:13px 15px;border-radius:14px;border:0;background:var(--card);color:var(--text);box-shadow:0 0 0 1.5px var(--line) inset;outline:none;transition:box-shadow .2s}
 .form input:focus,.form textarea:focus{box-shadow:0 0 0 2px var(--fire) inset}
 .form textarea{resize:none}
+.form .opt{font-size:14px;font-weight:600;color:var(--muted);line-height:1.6}
 .form select{width:100%;font-family:inherit;font-size:15.5px;padding:13px 15px;border-radius:14px;border:0;background:var(--card);color:var(--text);box-shadow:0 0 0 1.5px var(--line) inset;outline:none;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:22px 50%,16px 50%;background-size:6px 6px;background-repeat:no-repeat}
 .form select:focus{box-shadow:0 0 0 2px var(--fire) inset}
 .dnote{font-size:13.5px;font-weight:600;color:var(--muted);margin:-4px 0 10px;display:flex;align-items:center;gap:6px}
@@ -409,11 +410,11 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
     <div id="items"></div>
     <div class="form" id="form">
       <div class="seg" id="seg"><button class="on" data-t="توصيل">توصيل</button><button data-t="استلام من المطعم">استلام</button></div>
-      <div><label for="fName">الاسم</label><input id="fName" autocomplete="name"></div>
-      <div><label for="fPhone">رقم الموبايل</label><input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXXX" dir="ltr" style="text-align:right"></div>
+      <div class="opt">املي اللي يعجبك، أو أرسل الطلب مباشرة ونكمل التفاصيل وياك بالواتساب</div>
+      <div><label for="fName">الاسم <span style="font-weight:600">(اختياري)</span></label><input id="fName" autocomplete="name"></div>
+      <div><label for="fPhone">رقم الموبايل <span style="font-weight:600">(اختياري)</span></label><input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXXX" dir="ltr" style="text-align:right"></div>
       <div id="areaBox"><label for="fArea">المنطقة <span style="font-weight:600">(اختياري)</span></label><select id="fArea"><option value="">اختار منطقتك (اختياري)</option><optgroup label="الرصافة"><option>الأعظمية</option><option>الوزيرية</option><option>الكسرة</option><option>شارع فلسطين</option><option>زيونة</option><option>سبع أبكار</option><option>الكريعات</option><option>الشعب</option></optgroup><optgroup label="الكرخ"><option>الكاظمية</option><option>العطيفية</option><option>المنصور</option><option>اليرموك</option><option>الحارثية</option><option>العامرية</option><option>الغزالية</option><option>حي الجامعة</option><option>الشعلة</option><option>الحرية</option><option>العدل</option><option>البياع</option><option>السيدية</option><option>الدورة</option></optgroup><option>منطقة ثانية</option></select></div>
-      <div id="addrBox"><label for="fAddr">العنوان (أقرب نقطة دالة)</label><textarea id="fAddr" rows="2"></textarea></div>
-      <div><label for="fNote">ملاحظات</label><textarea id="fNote" rows="2" placeholder="مثلاً: بدون بصل، وقت التوصيل..."></textarea></div>
+      <div><label for="fNote">ملاحظات <span style="font-weight:600">(اختياري)</span></label><textarea id="fNote" rows="2" placeholder="مثلاً: بدون بصل، وقت التوصيل..."></textarea></div>
     </div>
   </div>
   <div class="sh-f">
@@ -559,14 +560,12 @@ function refresh(){
 }
 
 let type='توصيل';
-seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const dl=type==='توصيل';addrBox.style.display=dl?'block':'none';areaBox.style.display=dl?'block':'none';dnote.style.display=dl?'flex':'none';buildWA()});
-['fName','fPhone','fAddr','fNote'].forEach(id=>document.getElementById(id).addEventListener('input',buildWA));
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const dl=type==='توصيل';areaBox.style.display=dl?'block':'none';dnote.style.display=dl?'flex':'none';buildWA()});
+['fName','fPhone','fNote'].forEach(id=>document.getElementById(id).addEventListener('input',buildWA));
 fArea.addEventListener('change',buildWA);
+// Only an empty cart blocks sending; every form field is optional.
 function problems(){
   if(!Object.keys(cart).length)return'السلة فارغة';
-  if(!fName.value.trim())return'اكتب اسمك';
-  if(fPhone.value.replace(/\D/g,'').length<10)return'اكتب رقم موبايل صحيح';
-  if(type==='توصيل'&&!fAddr.value.trim())return'اكتب عنوان التوصيل';
   return'';
 }
 function dlv(){const ks=Object.keys(cart),f=allFree(ks)?ks:ks.filter(isFree);if(!f.length)return' + التوصيل حسب المنطقة';return f.length===ks.length?' (التوصيل مجاني)':' + التوصيل حسب المنطقة ('+f.join('، ')+': توصيلها مجاني)'}
@@ -575,9 +574,10 @@ function buildWA(){
   const tot=Object.values(cart).reduce((s,x)=>s+x.q*x.p,0);
   let m='*طلب جديد — مطعم العريشة*\n\n';
   Object.entries(cart).forEach(([k,x])=>{m+=`• ${k} × ${x.q} = ${N(x.p*x.q)} ${CUR}\n`});
-  m+=`\n*المجموع: ${N(tot)} ${CUR}*${type==='توصيل'?dlv():''}\n\nنوع الطلب: ${type}\nالاسم: ${fName.value.trim()}\nالموبايل: ${fPhone.value.trim()}\n`;
+  m+=`\n*المجموع: ${N(tot)} ${CUR}*${type==='توصيل'?dlv():''}\n\nنوع الطلب: ${type}\n`;
+  if(fName.value.trim())m+=`الاسم: ${fName.value.trim()}\n`;
+  if(fPhone.value.trim())m+=`الموبايل: ${fPhone.value.trim()}\n`;
   if(type==='توصيل'&&fArea.value)m+=`المنطقة: ${fArea.value}\n`;
-  if(type==='توصيل')m+=`العنوان: ${fAddr.value.trim()}\n`;
   if(fNote.value.trim())m+=`ملاحظات: ${fNote.value.trim()}\n`;
   waBtn.href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 }
