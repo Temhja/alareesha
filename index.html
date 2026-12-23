@@ -202,7 +202,8 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
 @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
 .it{background:var(--card);border-radius:22px;padding:12px;display:flex;gap:14px;align-items:center;min-width:0;box-shadow:0 1px 0 var(--line),0 10px 24px rgba(18,13,10,.05);transition:transform .2s}
 .it:hover{transform:translateY(-2px)}
-.it .th{width:86px;height:86px;border-radius:16px;overflow:hidden;flex:0 0 auto}
+.it .th{width:112px;height:112px;border-radius:16px;overflow:hidden;flex:0 0 auto}
+@media(max-width:430px){.it:has(.opts) .th{width:88px;height:88px}}
 .it .th img{width:100%;height:100%;object-fit:cover}
 .feat{grid-column:1/-1;background:var(--card);border-radius:26px;overflow:hidden;display:grid;box-shadow:0 0 0 3px var(--ember),0 14px 30px rgba(18,13,10,.12)}
 @media(min-width:700px){.feat{grid-template-columns:1fr 1fr;align-items:center}}
@@ -220,7 +221,7 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
 .pact{padding:14px;display:grid;gap:8px}
 .padd{border:0;border-radius:16px;background:var(--fire);color:#fff;font-weight:700;font-size:18px;padding:15px;display:flex;justify-content:center;gap:10px;align-items:center;box-shadow:0 12px 28px rgba(255,74,23,.4)}
 .padd b{font-family:'Lalezar';font-weight:400;font-size:22px}
-.pbox .pimg{aspect-ratio:700/202;max-height:none;object-position:center}
+.pbox .pimg{aspect-ratio:16/9;max-height:none;object-position:center}
 .pmsg{padding:16px 18px 0;color:var(--cream);text-align:center}
 .pday{display:inline-block;background:rgba(255,255,255,.08);color:var(--ember);font-weight:700;font-size:13px;border-radius:10px;padding:4px 12px;box-shadow:inset 0 0 0 1px var(--ember)}
 .pday.now{background:var(--wa);color:#fff;box-shadow:none}
@@ -262,14 +263,14 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
 .pc .l{font-size:12px;font-weight:600;opacity:.7}
 .pc .pp{font-family:'Lalezar';font-size:17px;margin-top:4px}
 .pc.sel{background:var(--fire)}.pc.sel .k{color:#fff}.pc.sel .q{background:#fff;color:var(--fire)}
-.pcs-t{font-weight:700;font-size:15px;margin-top:22px;color:var(--muted)}.pcs-t small{font-weight:500;font-size:12px}
+.pcs-img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:22px;margin-top:16px}.pcs-t{font-weight:700;font-size:15px;margin-top:22px;color:var(--muted)}.pcs-t small{font-weight:500;font-size:12px}
 .pcs-sel{display:none;margin-top:10px;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px;font-size:14px}.pcs-sel.show{display:flex}
 .clr{margin-inline-start:auto;margin-inline-end:10px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:600;font-family:inherit}
 </style>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="عرض مسكوف الأربعاء، التوصيل مجاني">
   <div class="pbox">
     <div class="pxw"><button class="px" id="px" aria-label="إغلاق"></button></div>
-    <img class="pimg" src="img/masgouf.jpg" alt="سمك مسكوف كارب مشوي">
+    <img class="pimg" src="img/masgouf_tray.jpg" alt="سمك مسكوف كارب مشوي">
     <div class="pmsg">
       <span class="pday" id="pday">كل يوم أربعاء</span>
       <h3>مسكوف الأربعاء</h3>
@@ -443,15 +444,15 @@ const OFFER='صينية العائلة';
 const MENU=[
  {id:'offers',name:'عروض 🔥',items:[
   {n:OFFER,s:'كباب لحم، كباب دجاج، تكة دجاج، دجاج مسحب، أجنحة، فنكر، مقبلات وخبز',p:30000,img:'offer_family',feat:'التوصيل مجاني'},
-  {n:'مسكوف كارب',s:'🛵 كل أربعاء: اطلب مسكوف ويصير توصيل طلبك كله مجاني',img:'masgouf',o:[['2.5 كيلو',35000],['3 كيلو',40000]]},
+  {n:'مسكوف كارب',s:'🛵 كل أربعاء: اطلب مسكوف ويصير توصيل طلبك كله مجاني',img:'masgouf_tray',o:[['2.5 كيلو',35000],['3 كيلو',40000]]},
   {n:'صاج شاورما دجاج',p:5000},
   {n:'شاورما دجاج',s:'صمون فرنسي',p:4000},
-  {n:'أجنحة مشوية 35 قطعة',s:'مع تمن أحمر وخبز ومقبلات',p:16000},
-  {n:'أجنحة مشوية 70 قطعة',s:'مع تمن أحمر وخبز ومقبلات',p:27000}]},
+  {n:'أجنحة مشوية 35 قطعة',s:'مع تمن أحمر وخبز ومقبلات',p:16000,img:'wings_35'},
+  {n:'أجنحة مشوية 70 قطعة',s:'مع تمن أحمر وخبز ومقبلات',p:27000,img:'wings_70'}]},
  {id:'tanoor',name:'دجاج بالتنور',items:[
   {n:'نص دجاجة',s:'بدون تمن',p:9000,img:'chicken_half'},
   {n:'نص دجاجة + تمن',p:12000,img:'chicken_half_rice'},
-  {n:'دجاجة كاملة',p:18000},
+  {n:'دجاجة كاملة',p:18000,img:'chicken_whole'},
   {n:'صينية دجاج',p:23000,img:'chicken_tray'},
   {n:'دجاجة ونص',p:37000}]},
  {id:'quzi',name:'قوزي بالقطعة',items:[
@@ -459,30 +460,30 @@ const MENU=[
   {n:'قوزي جامبو',p:30000,img:'quzi'}],
   pieces:[[2,35000],[3,54000],[4,70000],[5,89000],[6,104000],[7,122000],[8,140000],[9,186000],[10,165000],[11,194000],[12,210000]]},
  {id:'trays',name:'صواني قوزي',items:[
-  {n:'صينية قوزي ونص دجاجة',p:32000},
+  {n:'صينية قوزي ونص دجاجة',p:32000,img:'quzi_half_chicken'},
   {n:'صينية 2 قوزي ونص دجاجة',p:51000},
   {n:'صينية قوزي ودجاجة',p:45000}]},
  {id:'ribs',name:'ضلوع، تشريب وخروف',items:[
-  {n:'صينية ضلوع',s:'كيلو',p:35000},
+  {n:'صينية ضلوع',s:'كيلو',p:35000,img:'ribs_tray'},
   {n:'تشريب لحم غنم',p:16000},
-  {n:'ربع خروف',s:'3.5 كيلو',p:148000},
+  {n:'ربع خروف',s:'3.5 كيلو',p:148000,img:'lamb_quarter'},
   {n:'نصف خروف',s:'8 كيلو مع التمن والخبز والمقبلات',p:370000}]},
  {id:'grill',name:'المشويات',items:[
-  {n:'كباب لحم',img:'grill_kebab',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000],['شيش',7000]]},
+  {n:'كباب لحم',img:'kebab_new',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000],['شيش',7000]]},
   {n:'تكة لحم',img:'grill_tikka',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000],['شيش',6000]]},
   {n:'معلاك',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000]]},
   {n:'كباب دجاج',img:'grill_chicken',o:[['نفر · 3 شيش',15000],['وجبة · 2 شيش',10000],['شيش',5000]]},
-  {n:'مشكل مشاوي',o:[['نفر · 3 شيش',14000],['وجبة · 2 شيش',14000]]},
+  {n:'مشكل مشاوي',img:'mixed_grill',o:[['نفر · 3 شيش',14000],['وجبة · 2 شيش',14000]]},
   {n:'دجاج مسحب',o:[['دجاجة كاملة',20000],['نص دجاجة',10000]]},
-  {n:'أجنحة',o:[['وجبة',12000],['نص وجبة',7000]]}]},
+  {n:'أجنحة',img:'wings_plate',o:[['وجبة',12000],['نص وجبة',7000]]}]},
  {id:'kibbeh',name:'كبة موصلية',items:[
-  {n:'كبة موصلية',img:'kibbeh',o:[['كبيرة',12000],['وسط',10000]]}]},
+  {n:'كبة موصلية',img:'kibbeh_new',o:[['كبيرة',12000],['وسط',10000]]}]},
  {id:'dolma',name:'تمن و دولمة',items:[
   {n:'تمن ومرق',p:6000},
   {n:'دولمة',p:18000},
-  {n:'جدر دولمة عائلي + كيلو ضلع قوزي',p:50000}]},
+  {n:'جدر دولمة عائلي + كيلو ضلع قوزي',p:50000,img:'dolma_pot'}]},
  {id:'fish',name:'الأسماك',items:[
-  {n:'مسكوف كارب',img:'masgouf',o:[['2.5 كيلو',35000],['3 كيلو',40000]]},
+  {n:'مسكوف كارب',img:'masgouf_tray',o:[['2.5 كيلو',35000],['3 كيلو',40000]]},
   {n:'سمك جري',o:[['وجبة',20000],['نص وجبة',10000]]},
   {n:'سمك زوري',s:'6 سمكات زوري مع تمن أحمر وخبز ومقبلات',p:10000}]},
  {id:'burger',name:'بركر وريزو',items:[
@@ -539,7 +540,7 @@ function render(){
     return `<section class="cat" id="c-${c.id}">
       <div class="cat-h rv"><span class="no">${String(i+1).padStart(2,'0')}</span><h2>${c.name}${c.note?`<span class="note">${c.note}</span>`:''}</h2><span class="cnt">${count} أصناف</span></div>
       <div class="grid">${c.items.map(row).join('')}</div>
-      ${c.pieces?`<div class="pcs-t rv">للعزايم: اختار عدد القطع <small>(تختار وحدة، ودوسها مرة ثانية تنشال)</small></div><div class="pcs-sel" id="pcsSel"></div><div class="pcs">${c.pieces.map(([n,p])=>{const k=key('قوزي',n+(n<=10?' قطع':' قطعة'));return `<button class="pc rv" data-pk="${encodeURIComponent(k)}" onclick="pick('${encodeURIComponent(k)}',${p})"><span class="q"></span><div class="k">${n}</div><div class="l">${n<=10?'قطع':'قطعة'}</div><div class="pp">${N(p)}</div></button>`}).join('')}</div>`:''}
+      ${c.pieces?`<img class="pcs-img" src="img/quzi_pieces.jpg" alt="صينية قوزي بالقطع للعزايم" loading="lazy"><div class="pcs-t rv">للعزايم: اختار عدد القطع <small>(تختار وحدة، ودوسها مرة ثانية تنشال)</small></div><div class="pcs-sel" id="pcsSel"></div><div class="pcs">${c.pieces.map(([n,p])=>{const k=key('قوزي',n+(n<=10?' قطع':' قطعة'));return `<button class="pc rv" data-pk="${encodeURIComponent(k)}" onclick="pick('${encodeURIComponent(k)}',${p})"><span class="q"></span><div class="k">${n}</div><div class="l">${n<=10?'قطع':'قطعة'}</div><div class="pp">${N(p)}</div></button>`}).join('')}</div>`:''}
     </section>`}).join('');
   document.getElementById('fgr').innerHTML=FREE.map(f=>{const t=f.day===BDAY||!f.day;return `<div class="fd rv${f.day&&t?' today':''}"><span class="dy">${f.day&&t?'اليوم ✓ ':''}${f.d}</span><h3>${f.t}</h3><p>${f.s}</p><button type="button" onclick="${f.act}">${f.b}</button></div>`}).join('');
   observe(); refresh();
