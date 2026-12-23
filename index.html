@@ -612,7 +612,7 @@ function meta(ev,iqd,items,extra){try{if(!window.fbq)return;const o=Object.assig
 const cartItems=()=>Object.entries(cart).map(([k,x])=>({item_name:k,price:x.p,quantity:x.q}));
 const _add=add;add=function(e,p){_add(e,p);const k=decodeURIComponent(e);track('add_to_cart',{value_iqd:p,items:[{item_name:k,price:p,quantity:1}]});meta('AddToCart',p,[{item_name:k,price:p,quantity:1}])};
 const _sub=sub;sub=function(e){const k=decodeURIComponent(e),p=cart[k]?cart[k].p:0;_sub(e);track('remove_from_cart',{value_iqd:p,items:[{item_name:k,price:p,quantity:1}]})};
-const _open=openCart;openCart=function(){_open();track('view_cart',{value_iqd:cartTotal(),items:cartItems()});if(cartTotal())meta('InitiateCheckout',cartTotal(),cartItems())};
+const _open=openCart;openCart=function(){_open();track('view_cart',{value_iqd:cartTotal(),items:cartItems()});if(cartTotal()&&!window.__icSent){window.__icSent=1;meta('InitiateCheckout',cartTotal(),cartItems())}};
 (function(){
   let r=0;const L=['','ما عجبتنا 😔','تحتاج تحسين','زينة','حلوة كلش','ممتازة 🔥'];
   const M=['','يؤسفنا هذا 😔 گلّنا شنو صار، والملاحظة توصل لإدارة المطعم مباشرة.','شكراً لصراحتك. گلّنا شنو نحسّن، والملاحظة توصل للإدارة مباشرة.','شكراً لصراحتك. گلّنا شنو ينقص حتى تصير تجربتك ممتازة.','فرّحتنا! شارك رأيك على گوگل حتى غيرك يعرف.','فرّحتنا! شارك رأيك على گوگل حتى غيرك يعرف.'];
@@ -656,13 +656,14 @@ waBtn.addEventListener('click',e=>{const pr=problems();
   if(pr){track('order_form_error',{reason:pr});return}
   e.preventDefault();
   const url=waBtn.href, v=cartTotal(), area=(type==='توصيل'&&fArea.value)||'';
+  // Pixel first: leaving for WhatsApp too early (GA's callback used to fire in ms) can drop the Purchase request.
+  meta('Purchase',v,cartItems(),{order_type:type,area});
   let done=false; const goWA=()=>{if(done)return;done=true;location.href=url};
   try{if(window.clarity){clarity('set','order_type',type);if(area)clarity('set','area',area);clarity('upgrade','whatsapp_order')}}catch(err){}
   track('generate_lead',{value_iqd:v,order_type:type,area,items_count:Object.values(cart).reduce((s,x)=>s+x.q,0),transport_type:'beacon'});
-  try{if(window.gtag)gtag('event','whatsapp_order',{value_iqd:v,order_type:type,area,items:cartItems(),transport_type:'beacon',event_callback:goWA})}catch(err){}
+  try{if(window.gtag)gtag('event','whatsapp_order',{value_iqd:v,order_type:type,area,items:cartItems(),transport_type:'beacon'})}catch(err){}
   try{if(window.clarity)clarity('event','whatsapp_order')}catch(err){}
-  meta('Purchase',v,cartItems(),{order_type:type,area});
-  setTimeout(goWA,700);
+  setTimeout(goWA,800);
 });
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('click',()=>track('phone_call',{location:'footer'})));
 </script>
