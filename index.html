@@ -232,7 +232,7 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
 .psz{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .psz span{font-size:13px;font-weight:600;border-radius:12px;padding:6px 12px;background:rgba(255,255,255,.07)}
 .psz b{font-family:'Lalezar';font-weight:400;font-size:17px;color:var(--ember);margin-inline-start:4px}
-.pxw{position:absolute;top:12px;left:12px;display:flex;gap:8px;align-items:center}
+.pxw{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}
 .pcd{width:42px;height:42px;border-radius:50%;background:rgba(18,13,10,.75);color:var(--ember);font-family:'Lalezar';font-size:20px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--ember)}
 .px{width:42px;height:42px;border-radius:50%;border:0;background:rgba(18,13,10,.75);color:#fff;font-family:'Lalezar';font-size:20px;display:grid;place-items:center}
 .px svg{width:18px;height:18px}
@@ -422,12 +422,20 @@ body.hascart .callfab{display:none}
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="وجبة سمك فرخ البز">
+  <div class="pbox">
+    <div class="pxw"><button class="px" id="px" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="pcd" id="pcd" aria-hidden="true">5</span></div>
+    <img id="popImg" alt="وجبة سمك فرخ البز 700 غرام مع تمن وفنكر وصلصة، 30 ألف">
+    <div class="pact"><button class="padd" id="padd">أضف للسلة <b>30,000</b></button></div>
+  </div>
+</div>
 
 <script>
 const WA='9647811144842', CUR='د.ع';
 const N=v=>v.toLocaleString('en-US');
 // Prices: official "منيو سفري" images, version sent 4 Dec 2026.
 const OFFER='صينية العائلة';
+const FISH={n:'وجبة سمك فرخ البز',s:'سمك 700 غرام مع تمن وفنكر وصلصة',p:30000};
 const MENU=[
  {id:'offers',name:'عروض 🔥',items:[
   {n:OFFER,s:'كباب لحم، كباب دجاج، تكة دجاج، دجاج مسحب، أجنحة، فنكر، مقبلات وخبز',p:30000,img:'offer_family',feat:'التوصيل مجاني'},
@@ -469,6 +477,7 @@ const MENU=[
   {n:'دولمة',p:18000},
   {n:'جدر دولمة عائلي + كيلو ضلع قوزي',p:50000}]},
  {id:'fish',name:'الأسماك',items:[
+  {n:FISH.n,s:FISH.s,p:FISH.p,img:'fish_meal'},
   {n:'مسكوف كارب',img:'masgouf',o:[['2.5 كيلو',35000],['3 كيلو',40000]]},
   {n:'سمك جري',o:[['وجبة',20000],['نص وجبة',10000]]},
   {n:'سمك زوري',s:'6 سمكات زوري مع تمن أحمر وخبز ومقبلات',p:10000}]},
@@ -625,6 +634,22 @@ const _open=openCart;openCart=function(){_open();track('view_cart',{value_iqd:ca
     track('review_feedback_send',{stars:r,has_note:note?1:0,source:'menu',transport_type:'beacon'});
     document.getElementById('rthx').style.display='block';
     setTimeout(()=>{location.href='https://wa.me/9647811144842?text='+encodeURIComponent(t)},400)});
+})();
+// Fish meal popup: once per visit, closes by itself after 5s. The countdown starts when the picture is ready.
+(function(){
+  const pop=document.getElementById('pop'),pcd=document.getElementById('pcd'),im=document.getElementById('popImg');let t;
+  try{if(sessionStorage.getItem('areesha_fish')==='1')return}catch(e){}
+  function close(how){if(!pop.classList.contains('show'))return;clearInterval(t);pop.classList.remove('show');document.body.style.overflow='';try{sessionStorage.setItem('areesha_fish','1')}catch(e){}track('offer_popup_'+how,{item_name:FISH.n})}
+  im.onload=()=>setTimeout(()=>{
+    if(sheet.classList.contains('show'))return;
+    pop.classList.add('show');document.body.style.overflow='hidden';track('offer_popup_view',{item_name:FISH.n});
+    let n=5;t=setInterval(()=>{n--;if(n>0)pcd.textContent=n;else close('auto')},1000);
+  },900);
+  im.src='img/fish_meal_offer.jpg';
+  document.getElementById('px').addEventListener('click',()=>close('close'));
+  pop.addEventListener('click',e=>{if(e.target===pop)close('close')});
+  addEventListener('keydown',e=>{if(e.key==='Escape')close('close')});
+  document.getElementById('padd').addEventListener('click',()=>{close('add');add(encodeURIComponent(key(FISH.n,FISH.s)),FISH.p)});
 })();
 const _go=go;go=function(id){_go(id);const c=MENU.find(m=>m.id===id);track('select_content',{content_type:'category',item_id:id,category:c?c.name:id});meta('ViewContent',0,null,{content_category:c?c.name:id})};
 waBtn.addEventListener('click',e=>{const pr=problems();
