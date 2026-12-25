@@ -403,11 +403,11 @@ body.hascart .callfab{display:none}
     <div id="items"></div>
     <div class="form" id="form">
       <div class="seg" id="seg"><button class="on" data-t="توصيل">توصيل</button><button data-t="استلام من المطعم">استلام</button></div>
-      <div class="opt">املي اللي يعجبك، أو أرسل الطلب مباشرة ونكمل التفاصيل وياك بالواتساب</div>
-      <div><label for="fName">الاسم <span style="font-weight:600">(اختياري)</span></label><input id="fName" autocomplete="name"></div>
-      <div><label for="fPhone">رقم الموبايل <span style="font-weight:600">(اختياري)</span></label><input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXXX" dir="ltr" style="text-align:right"></div>
-      <div id="areaBox"><label for="fArea">المنطقة <span style="font-weight:600">(اختياري)</span></label><select id="fArea"><option value="">اختار منطقتك (اختياري)</option><optgroup label="الرصافة"><option>الأعظمية</option><option>الوزيرية</option><option>الكسرة</option><option>شارع فلسطين</option><option>زيونة</option><option>سبع أبكار</option><option>الكريعات</option><option>الشعب</option></optgroup><optgroup label="الكرخ"><option>الكاظمية</option><option>العطيفية</option><option>المنصور</option><option>اليرموك</option><option>الحارثية</option><option>العامرية</option><option>الغزالية</option><option>حي الجامعة</option><option>الشعلة</option><option>الحرية</option><option>العدل</option><option>البياع</option><option>السيدية</option><option>الدورة</option></optgroup><option>منطقة ثانية</option></select></div>
-      <div><label for="fNote">ملاحظات <span style="font-weight:600">(اختياري)</span></label><textarea id="fNote" rows="2" placeholder="مثلاً: بدون بصل، وقت التوصيل..."></textarea></div>
+      <div class="opt" id="optTx">دوس الزر الأخضر ويوصلنا طلبك، والعنوان وسعر التوصيل نتفق عليهم بالواتساب</div>
+      <div hidden><label for="fName">الاسم <span style="font-weight:600">(اختياري)</span></label><input id="fName" autocomplete="name"></div>
+      <div hidden><label for="fPhone">رقم الموبايل <span style="font-weight:600">(اختياري)</span></label><input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXXX" dir="ltr" style="text-align:right"></div>
+      <div id="areaBox" hidden><label for="fArea">المنطقة <span style="font-weight:600">(اختياري)</span></label><select id="fArea"><option value="">اختار منطقتك (اختياري)</option><optgroup label="الرصافة"><option>الأعظمية</option><option>الوزيرية</option><option>الكسرة</option><option>شارع فلسطين</option><option>زيونة</option><option>سبع أبكار</option><option>الكريعات</option><option>الشعب</option></optgroup><optgroup label="الكرخ"><option>الكاظمية</option><option>العطيفية</option><option>المنصور</option><option>اليرموك</option><option>الحارثية</option><option>العامرية</option><option>الغزالية</option><option>حي الجامعة</option><option>الشعلة</option><option>الحرية</option><option>العدل</option><option>البياع</option><option>السيدية</option><option>الدورة</option></optgroup><option>منطقة ثانية</option></select></div>
+      <div hidden><label for="fNote">ملاحظات <span style="font-weight:600">(اختياري)</span></label><textarea id="fNote" rows="2" placeholder="مثلاً: بدون بصل، وقت التوصيل..."></textarea></div>
     </div>
   </div>
   <div class="sh-f">
@@ -561,7 +561,7 @@ function refresh(){
 }
 
 let type='توصيل';
-seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const dl=type==='توصيل';areaBox.style.display=dl?'block':'none';dnote.style.display=dl?'flex':'none';buildWA()});
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const dl=type==='توصيل';dnote.style.display=dl?'flex':'none';buildWA()});
 ['fName','fPhone','fNote'].forEach(id=>document.getElementById(id).addEventListener('input',buildWA));
 fArea.addEventListener('change',buildWA);
 // Only an empty cart blocks sending; every form field is optional.
@@ -571,6 +571,7 @@ function problems(){
 }
 function dlv(){const ks=Object.keys(cart),f=allFree(ks)?ks:ks.filter(isFree);if(!f.length)return' + التوصيل حسب المنطقة';return f.length===ks.length?' (التوصيل مجاني)':' + التوصيل حسب المنطقة ('+f.join('، ')+': توصيلها مجاني)'}
 function buildWA(){
+  {const ks=Object.keys(cart),free=ks.length&&(allFree(ks)||ks.every(isFree));document.getElementById('optTx').textContent='دوس الزر الأخضر ويوصلنا طلبك'+(type!=='توصيل'?'':free?'، والعنوان نتفق عليه بالواتساب':'، والعنوان وسعر التوصيل نتفق عليهم بالواتساب')}
   const pr=problems();waBtn.classList.toggle('off',!!pr);if(!pr)err.style.display='none';
   const tot=Object.values(cart).reduce((s,x)=>s+x.q*x.p,0);
   let m='*طلب جديد — مطعم العريشة*\n\n';
@@ -613,6 +614,8 @@ function meta(ev,iqd,items,extra){try{if(!window.fbq)return;const o=Object.assig
   fbq('track',ev,o)}catch(e){}}
 const cartItems=()=>Object.entries(cart).map(([k,x])=>({item_name:k,price:x.p,quantity:x.q}));
 const _add=add;add=function(e,p){_add(e,p);const k=decodeURIComponent(e);track('add_to_cart',{value_iqd:p,items:[{item_name:k,price:p,quantity:1}]});meta('AddToCart',p,[{item_name:k,price:p,quantity:1}])};
+// First add of the visit opens the cart, so the WhatsApp button is in front of the customer.
+{const _add2=add;let opened=false;add=function(e,p){_add2(e,p);if(!opened&&!sheet.classList.contains('show')){opened=true;setTimeout(()=>openCart(),350)}}}
 const _sub=sub;sub=function(e){const k=decodeURIComponent(e),p=cart[k]?cart[k].p:0;_sub(e);track('remove_from_cart',{value_iqd:p,items:[{item_name:k,price:p,quantity:1}]})};
 const _open=openCart;openCart=function(){_open();track('view_cart',{value_iqd:cartTotal(),items:cartItems()});if(cartTotal()&&!window.__icSent){window.__icSent=1;meta('InitiateCheckout',cartTotal(),cartItems())}};
 (function(){
