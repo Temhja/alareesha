@@ -37,6 +37,9 @@ nav{position:absolute;z-index:8;top:calc(12px + env(safe-area-inset-top,0px));in
 .base img{position:absolute;inset:0;width:100%;height:100%}
 #tray::before{content:"";position:absolute;inset:-9%;top:-3%;background:radial-gradient(closest-side,rgba(0,0,0,.62) 78%,transparent)}
 #tray>*{position:absolute}
+.plt{inset:0;border-radius:50%;opacity:0;transition:opacity .4s;background:radial-gradient(closest-side,#f3efe6 66%,#d9d2c4 69%,#fbf8f1 73%,#f6f2e9 90%,#fffdf8 95%,#cfc7b8 99%,#b9b0a0 100%)}
+.plate .plt{opacity:1}
+#tray.plate>.base{scale:.84;-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 87%);mask-image:radial-gradient(closest-side,#000 80%,transparent 87%)}
 .pc{left:50%;top:50%;cursor:grab;touch-action:none;transition:left .55s cubic-bezier(.2,.9,.25,1.08),top .55s cubic-bezier(.2,.9,.25,1.08),width .55s,rotate .55s;translate:-50% -50%}
 .pc img{width:100%;height:auto}
 .pc.drag{transition:none;cursor:grabbing;z-index:9}
@@ -56,6 +59,7 @@ nav{position:absolute;z-index:8;top:calc(12px + env(safe-area-inset-top,0px));in
 .sub button{flex:1;height:44px;border-radius:99px;font-weight:700;color:#6b5236;transition:background .25s,color .25s}
 .sub .on{background:var(--ink);color:var(--cream)}
 #sRice,#sSize{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#sSize{grid-template-columns:repeat(5,minmax(0,1fr))}
 #sStew{grid-template-columns:repeat(5,minmax(0,1fr))}
 .one .ph img{width:100%;height:auto}
 .one .add{touch-action:manipulation}
@@ -73,7 +77,6 @@ nav{position:absolute;z-index:8;top:calc(12px + env(safe-area-inset-top,0px));in
 .shelf{display:grid;gap:8px}
 #sTray{grid-template-columns:repeat(4,minmax(0,1fr))}
 #sGrill{grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}
-.live #sSize{grid-template-columns:repeat(5,minmax(0,1fr))}
 .it{position:relative}
 .add{width:100%;height:158px;border-radius:20px;background:#f3e2c4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 4px 10px;touch-action:none;overflow:hidden;transition:background .25s,scale .15s}
 .add:active{scale:.96}
@@ -109,6 +112,7 @@ nav{position:absolute;z-index:8;top:calc(12px + env(safe-area-inset-top,0px));in
 .ghost img{width:100%}
 
 @media (max-width:899px){.add b{font-size:14px;white-space:nowrap}#sGrill b,#sStew b,#sRice b,#sSize b{font-size:13px}#sRice small{font-size:12px}#coals,#hot{background-size:112% 100%}}
+@media (max-width:380px){#sTray .add b{font-size:12.5px}}
 @media (max-height:780px){.add{height:134px}.sub{margin-bottom:8px}}
 @media (max-height:640px){.add{height:112px}#sTray .ph img{max-height:62px}.sub button{height:38px}#go{height:50px}}
 @media (min-width:900px) and (min-aspect-ratio:1/1){
@@ -128,7 +132,7 @@ nav{position:absolute;z-index:8;top:calc(12px + env(safe-area-inset-top,0px));in
    <div class="tabs"><button id="tTray" class="on" aria-pressed="true">الصينية</button><button id="tGrill" aria-pressed="false">المنقلة</button></div>
    <div class="ctl"><button class="round" id="clear" aria-label="فرّغ وابدأ من جديد"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6.2M4 5v6h6"/></svg></button><button class="round" id="shut" aria-label="ارجع للمنيو" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   </nav>
-  <section class="scene" id="vTray"><div id="tray"></div><div class="dim" id="dim"></div></section>
+  <section class="scene" id="vTray"><div id="tray"><div class="plt"></div></div><div class="dim" id="dim"></div></section>
   <section class="scene off" id="vGrill"><div id="coals"></div><div id="hot"></div></section>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="hint" id="hint"><span id="hintT">دوس على القطعة أو اسحبها للصينية</span></div>
@@ -154,7 +158,7 @@ const LIVE=(()=>{try{return parent!==window&&parent.TRAY_MENU||null}catch{return
 // quzi[n-1] = price of n pieces, ch[n-1] = price of n half chickens with rice, grill = [1, 2, 3 skewers], null = not sold
 const P=LIVE||{ch:[12000,23000,37000],quzi:[19000,35000,54000,70000,89000,104000,122000,140000,158000,169000],jumbo:30000,ribs:35000,bowl:3000,
  combo:{'1,1':32000,'2,1':51000,'1,2':45000,'2,2':62000},
- grill:{kebab_l:[7000,14000,20000],tikka_l:[6000,14000,20000],kebab_c:[5000,10000,15000],tikka_c:[5000,10000,14000],maalak:[null,14000,20000]},mix:[null,14000,20000]};
+ grill:{kebab_l:[7000,14000,20000],tikka_l:[7000,14000,20000],kebab_c:[5000,10000,15000],tikka_c:[5000,10000,14000],maalak:[null,14000,20000]},mix:[null,14000,20000]};
 // w = width as a share of the tray, at full size
 const TRAY=[
  {k:'half',n:'نص دجاجة',s:'تنور',img:['half'],w:.5},
@@ -174,8 +178,8 @@ const RICE=[
 const STEW=[{k:'yabsa',n:'يابسة'},{k:'qeema',n:'قيمة'},{k:'tepsi',n:'تبسي'},{k:'bamia',n:'بامية'},{k:'turshana',n:'طرشانة'}].map(t=>({...t,img:['stew_'+t.k]}));
 const PART=['','','نص','ثلث','ربع'], MAXR=4, MAXB=6;
 const SUB=[['sTray','القطع'],['sRice','التمن'],['sStew','المرق'],['sSize','القياس']];
-// tray diameter in cm, and how many pieces fit
-const SIZES=[[30,2],[35,3],[40,4],[45,6],[50,8],[55,10]].slice(LIVE?1:0);
+// tray diameter in cm, and how many pieces fit (restaurant's numbers)
+const SIZES=[[35,2],[40,3],[45,4],[50,8],[55,10]];
 const MAXT=10, MAXG=9;
 let S={mode:'tray',tray:[],grill:[],price:true,id:1,size:35,rice:['mix'],stew:[],sub:'sTray'}, fin=false, shown=0;
 const els=new Map();
@@ -221,7 +225,10 @@ function meats(){
 }
 const CHN=['','نص دجاجة','دجاجة كاملة','دجاجة ونص','دجاجتين','دجاجتين ونص','3 دجاجات','3 دجاجات ونص','4 دجاجات','4 دجاجات ونص','5 دجاجات'];
 // the chosen size, or the first bigger one that holds the pieces
-const cm=(n=S.tray.length)=>Math.max(S.size,SIZES.find(s=>s[1]>=n)[0]);
+// one piece comes on a plate, drawn at PLATE cm; a kilo of ribs is always a tray
+const PLATE=30, plated=(n=S.tray.length)=>n===1&&S.tray[0]?.k!=='ribs'&&(LIVE||S.size===SIZES[0][0]);
+const cm=(n=S.tray.length)=>plated(n)?PLATE:Math.max(S.size,SIZES.find(s=>s[1]>=n)[0]);
+const dish=()=>plated()?'ماعون':'صينية '+cm()+' سم';
 // pieces keep their real size, so they look smaller on a bigger tray
 const rel=c=>36/c, view=c=>.7+.3*(c-30)/25;
 const cn=(n,one,two,pl)=>n===1?one:n===2?two:n+' '+pl;
@@ -235,7 +242,7 @@ const skewers=c=>GRILL.filter(t=>c[t.k]).map(t=>cn(c[t.k],'شيش','شيشين',
 const grillWords=()=>skewers(Object.fromEntries(GRILL.map(t=>[t.k,cnt(S.grill,t.k)])));
 const words=()=>{const t=[...meatWords(),...stewWords()],k=grillWords();return(S.mode==='tray'?[...t,...(LIVE?k:[])]:[...k,...(LIVE?t:[])]).join(' + ')};
 // what the menu page puts in its cart
-const order=()=>({tray:S.tray.length?{n:`صينيتك ${cm()} سم: ${meatWords().join(' + ')}، ${S.rice.length>1?'التمن: ':''}${riceWords()}${S.stew.length?'، المرق: '+stewWords().join(' + '):''}`,p:traySum()}:null,
+const order=()=>({tray:S.tray.length?{n:`${plated()?'ماعونك':'صينيتك '+cm()+' سم'}: ${meatWords().join(' + ')}، ${S.rice.length>1?'التمن: ':''}${riceWords()}${S.stew.length?'، المرق: '+stewWords().join(' + '):''}`,p:traySum()}:null,
  grill:portions().map(x=>({z:x.z,ks:Object.keys(x.ks),p:x.p,d:skewers(x.ks).join(' + ')}))});
 
 /* layout */
@@ -250,8 +257,8 @@ function layout(){
  // bowls sit in a row under the tray, or in a column beside it on a wide screen
  const T=fin?20:70,B=fin?$('end').offsetHeight-80:40,b=m0?(side?Math.min(150,(h-T-B)/Math.max(m0,3)-10):Math.min(fin?104:86,(w-20)/Math.max(m0,4)-6)):0;
  const A=h-T-B-(side?0:b),d=Math.min(w*.96-(side&&m0?2*(b+24):0),A-6),cy=T+A/2,R=d*sc/2;
- tray.style.setProperty('--d',d+'px');tray.style.setProperty('--oy',cy-h/2+'px');tray.style.transform=`scale(${sc})`;
- const dim=$('dim');dim.replaceChildren(Object.assign(document.createElement('span'),{textContent:c+' سم',dir:'rtl'}));dim.style.width=2*R+'px';dim.style.top=cy+R+8+'px';
+ tray.style.setProperty('--d',d+'px');tray.style.setProperty('--oy',cy-h/2+'px');tray.style.transform=`scale(${sc})`;tray.classList.toggle('plate',plated());
+ const dim=$('dim');dim.replaceChildren(Object.assign(document.createElement('span'),{textContent:plated()?'ماعون':c+' سم',dir:'rtl'}));dim.style.width=2*R+'px';dim.style.top=cy+R+8+'px';
  S.stew.forEach((p,i)=>{const e=els.get(p.id),o=(i-(m0-1)/2)*(b+(side?10:6));e.style.setProperty('--b',b+'px');
   e.style.left=(side?w/2-R-b/2-22:w/2-o)+'px';e.style.top=(side?cy+o:cy+R+(fin?12:38)+b/2)+'px'});
  S.tray.forEach((p,i)=>{const e=els.get(p.id),t=def(p.k),[x,y,r]=slot(i,n);
@@ -316,7 +323,7 @@ function setRice(k){
 }
 function pick(v){
  const need=SIZES.find(s=>s[1]>=S.tray.length)[0];
- if(LIVE&&v>cm()){const m=SIZES[SIZES.findIndex(s=>s[0]===v)-1][1]+1;say('صينية '+v+' سم تبدي من '+m+' قطع');return}
+ if(LIVE&&v>cm()){const m=(SIZES[SIZES.findIndex(s=>s[0]===v)-1]?.[1]??1)+1;say('صينية '+v+' سم تبدي من '+m+' قطع');return}
  if(v<need){say('هاي القطع تحتاج صينية '+need+' سم');return}
  S.size=v;layout();ui();navigator.vibrate?.(8);
 }
@@ -339,7 +346,7 @@ function ui(){
  const n=list().length,bare=isT&&LIVE&&S.stew.length&&!S.tray.length?'ضيف قطعة للصينية ويّا المرق':(LIVE||!isT)&&lone()?'ضيف شيش لحم ثاني':LIVE&&S.stew.length&&!S.tray.length?'ضيف قطعة للصينية ويّا المرق':'',split=isT&&S.sub==='sRice'&&S.rice.length===1;
  $('go').disabled=!!bare||(LIVE?!(S.tray.length+S.grill.length):!n);$('clear').disabled=!n;$('hint').classList.toggle('gone',n>0&&!split);
  $('hintT').textContent=isT?{sTray:'دوس على القطعة أو اسحبها للصينية',sRice:S.own?'دوس على نوع ثاني حتى تقسم الصينية':'اختار نوع، أو لحد 4 أنواع بصينية وحدة',sStew:'اختار المرق اللي تريده بصف الصينية',sSize:'اختار قياس الصينية'}[S.sub]:'دوس على الشيش أو اسحبه للمنقلة';
- $('what').textContent=bare||words()||(isT?riceWords()+'، صينية '+c+' سم':'المنقلة جاهزة');
+ $('what').textContent=bare||words()||(isT?riceWords()+'، '+dish():'المنقلة جاهزة');
  roll(total());$('tot').style.display=S.price?'':'none';
 }
 let rollR;
@@ -350,7 +357,7 @@ function roll(to){
 }
 function setMode(m){if(m==='grill')document.body.classList.add('g');if(S.mode===m)return;S.mode=m;parts.length=0;ui();layout()}
 function clearAll(){[...list()].forEach(p=>drop(p.id))}
-function finish(on){fin=on;document.body.classList.toggle('fin',on);$('endT').textContent=(S.mode==='tray'?'صينية '+cm()+' سم، '+riceWords()+': ':'')+words();if(!on)layout();
+function finish(on){fin=on;document.body.classList.toggle('fin',on);$('endT').textContent=(S.mode==='tray'?dish()+'، '+riceWords()+': ':'')+words();if(!on)layout();
  if(on)for(let i=0;i<5;i++)setTimeout(()=>{const w=stage.clientWidth,h=stage.clientHeight;puff(w*(.2+Math.random()*.6),h*(.3+Math.random()*.25),5);if(S.mode==='grill')burst(w/2,h*.4,w*.3,'spark',40)},i*220)}
 
 /* dragging: from the shelf, and pieces already placed */
@@ -436,7 +443,7 @@ function load(a){a.forEach(n=>{new Image().src=`img/${n}.webp`})}
 if(!LIVE)load([...TRAY.map(t=>t.img[0]),...RICE.map(t=>t.img),...STEW.map(t=>t.img[0]),...GRILL.map(x=>x.k)]);
 const ro=new ResizeObserver(size);ro.observe(stage);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-const boot=d=>{if(d?.tray&&d?.grill)S={size:35,stew:[],sub:'sTray',...d,rice:[d.rice||'mix'].flat()};tray.prepend(riceBase());if(LIVE?.mode)setMode(LIVE.mode);[...S.tray,...S.stew,...S.grill].forEach(make);size();ui();if(!calm)requestAnimationFrame(frame)};
+const boot=d=>{if(d?.tray&&d?.grill)S={size:S.size,stew:[],sub:'sTray',...d,rice:[d.rice||'mix'].flat()};tray.append(riceBase());if(LIVE?.mode)setMode(LIVE.mode);[...S.tray,...S.stew,...S.grill].forEach(make);size();ui();if(!calm)requestAnimationFrame(frame)};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>

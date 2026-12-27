@@ -479,7 +479,7 @@ const MENU=[
   {n:'نصف خروف',s:'8 كيلو مع التمن والخبز والمقبلات',p:370000}]},
  {id:'grill',name:'المشويات',build:'grill',items:[
   {n:'كباب لحم',img:'grill_kebab',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000],['شيش',7000]]},
-  {n:'تكة لحم',img:'grill_tikka',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000],['شيش',6000]]},
+  {n:'تكة لحم',img:'grill_tikka',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000],['شيش',7000]]},
   {n:'معلاك',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000]]},
   {n:'كباب دجاج',img:'grill_chicken',o:[['نفر · 3 شيش',15000],['وجبة · 2 شيش',10000],['شيش',5000]]},
   {n:'مشكل مشاوي',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000]]},
@@ -516,8 +516,8 @@ const BDAY=(()=>{const d=new Date(Date.now()-5*36e5);try{return d.toLocaleString
 const TANOOR=['نص دجاجة — بدون تمن','نص دجاجة + تمن','دجاجة كاملة','صينية دجاج','دجاجة ونص'];
 // Wednesday: any order that has masgouf gets free delivery on the whole order.
 function allFree(ks){return false}
-// A built tray counts as tanoor chicken only when chicken is all it has.
-const BUILT=/^صينيتك /;
+// A built tray, or a plate when it is one piece, counts as tanoor chicken only when chicken is all it has.
+const BUILT=/^(صينيتك |ماعونك:)/;
 function isFree(k){return k===OFFER||(BDAY==='Sun'&&(TANOOR.indexOf(k)>-1||(BUILT.test(k)&&!/قوزي|ضلوع|المرق/.test(k))))}
 const FREE=[
  {d:'كل يوم',day:'',t:'صينية العائلة',s:'كباب لحم، كباب دجاج، تكة، دجاج مسحب، أجنحة، فنكر، مقبلات وخبز · 30,000 د.ع',b:'أضف للسلة',act:"add(encodeURIComponent(OFFER),30000)"},
@@ -699,7 +699,7 @@ window.TRAY_MENU=(()=>{
 let bframe;const building=()=>!!(bframe&&bframe.classList.contains('show'));
 function openBuild(mode,from){
   if(building())return;TRAY_MENU.mode=mode;
-  if(!bframe){bframe=document.createElement('iframe');bframe.className='bframe';bframe.title='ابنِ صينيتك';bframe.src='build/?v=3';document.body.append(bframe)}
+  if(!bframe){bframe=document.createElement('iframe');bframe.className='bframe';bframe.title='ابنِ صينيتك';bframe.src='build/?v=4';document.body.append(bframe)}
   else if(bframe.contentWindow.trayMode)bframe.contentWindow.trayMode(mode);
   bframe.classList.add('show');document.body.style.overflow='hidden';
   if(location.hash!=='#build')history.pushState({build:1},'','#build'); // the phone's back button returns to the menu
