@@ -176,12 +176,24 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
 .tile:hover .go{transform:rotate(-45deg)}
 .tile .go svg{width:20px;height:20px;color:#fff}
 .or{text-align:center;font-family:'Lalezar';font-size:24px;color:var(--ember);margin-top:22px}
+.bld{width:100%;border:0;border-radius:26px;background:linear-gradient(100deg,#0d4a52,#1b6d76);color:var(--cream);display:flex;align-items:center;gap:16px;padding:16px;margin-top:14px;text-align:start;overflow:hidden}
+.bld img{width:44%;max-width:230px;aspect-ratio:1;object-fit:contain;flex:0 0 auto;margin:-6px -10px -6px 0}
+.bld .bt{min-width:0}
+.bld b{display:block;font-family:'Lalezar';font-weight:400;font-size:clamp(30px,8.4vw,46px);line-height:1.05}
+.bld small{display:block;font-size:14px;line-height:1.7;margin:6px 0 12px;color:#cfe3e4}
+.bld i{display:inline-block;font-style:normal;font-weight:700;font-size:16px;background:var(--fire);color:#fff;border-radius:14px;padding:10px 22px}
+.grid .bld{grid-column:1/-1;margin:0;padding:10px 14px;border-radius:22px}
+.grid .bld img{width:104px;margin:0}
+.grid .bld b{font-size:27px}.grid .bld small{font-size:13px;margin:2px 0 0}.grid .bld i{margin-inline-start:auto;flex:0 0 auto;padding:10px 16px;font-size:15px}
+.bframe{position:fixed;inset:0;z-index:85;width:100%;height:100%;border:0;background:#07333a;display:none}
+.bframe.show{display:block}
 </style>
 <section class="pick" id="pick">
   <div class="wrap">
     <h2 class="ph2 disp rv">اختار <em>01</em> لو <em>02</em>…</h2>
     <p class="sub2 rv">…لو خذ الثلاثة. محد راح يحاسبك.</p>
     <div class="tiles" id="tiles"></div>
+    <button class="bld rv" onclick="openBuild('tray','top')"><img src="img/build_tray.webp" alt="" loading="lazy"><span class="bt"><b>ابنِ صينيتك</b><small>اختار القطع، ولحد 4 أنواع تمن، والمرق. والسعر يطلع گدامك</small><i>يلا نبني</i></span></button>
   </div>
 </section>
 
@@ -363,6 +375,7 @@ window.AREESHA_USD_RATE=1680;            // IQD per 1 USD for Meta event values 
 .ci{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:12px;margin-bottom:8px}
 .ci .tx{flex:1;min-width:0}.ci h5{font-size:14.5px;font-weight:700}.ci .u{font-size:12px;color:var(--muted)}
 .ci .lt{font-family:'Lalezar';font-size:19px;min-width:76px;text-align:left}
+.ci.built{flex-wrap:wrap}.ci.built .tx{flex:1 0 100%}.ci.built h5{line-height:1.7}.ci.built .lt{margin-inline-end:auto;text-align:start}
 .ci .stp{padding:3px}.ci .stp button{width:28px;height:30px}
 .empty{text-align:center;color:var(--muted);padding:30px 0;font-weight:600}
 .form{display:grid;gap:12px;margin-top:16px}
@@ -453,7 +466,7 @@ const MENU=[
   {n:'نفر قوزي',p:19000,img:'quzi'},
   {n:'قوزي جامبو',p:30000,img:'quzi'}],
   pieces:[[2,35000],[3,54000],[4,70000],[5,89000],[6,104000],[7,122000],[8,140000],[9,186000],[10,165000],[11,194000],[12,210000]]},
- {id:'trays',name:'صواني قوزي',items:[
+ {id:'trays',name:'صواني قوزي',build:'tray',items:[
   {n:'صينية قوزي ونص دجاجة',p:32000},
   {n:'صينية 2 قوزي ونص دجاجة',p:51000},
   {n:'صينية قوزي ودجاجة',p:45000}]},
@@ -462,7 +475,7 @@ const MENU=[
   {n:'تشريب لحم غنم',p:16000},
   {n:'ربع خروف',s:'3.5 كيلو',p:148000},
   {n:'نصف خروف',s:'8 كيلو مع التمن والخبز والمقبلات',p:370000}]},
- {id:'grill',name:'المشويات',items:[
+ {id:'grill',name:'المشويات',build:'grill',items:[
   {n:'كباب لحم',img:'grill_kebab',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000],['شيش',7000]]},
   {n:'تكة لحم',img:'grill_tikka',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000],['شيش',6000]]},
   {n:'معلاك',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000]]},
@@ -501,7 +514,9 @@ const BDAY=(()=>{const d=new Date(Date.now()-5*36e5);try{return d.toLocaleString
 const TANOOR=['نص دجاجة — بدون تمن','نص دجاجة + تمن','دجاجة كاملة','صينية دجاج','دجاجة ونص'];
 // Wednesday: any order that has masgouf gets free delivery on the whole order.
 function allFree(ks){return false}
-function isFree(k){return k===OFFER||(BDAY==='Sun'&&TANOOR.indexOf(k)>-1)}
+// A built tray counts as tanoor chicken only when chicken is all it has.
+const BUILT=/^صينيتك /;
+function isFree(k){return k===OFFER||(BDAY==='Sun'&&(TANOOR.indexOf(k)>-1||(BUILT.test(k)&&!/قوزي|ضلوع|المرق/.test(k))))}
 const FREE=[
  {d:'كل يوم',day:'',t:'صينية العائلة',s:'كباب لحم، كباب دجاج، تكة، دجاج مسحب، أجنحة، فنكر، مقبلات وخبز · 30,000 د.ع',b:'أضف للسلة',act:"add(encodeURIComponent(OFFER),30000)"},
  {d:'كل أحد',day:'Sun',t:'دجاج التنور',s:'نص دجاجة، دجاجة كاملة، صواني الدجاج، التوصيل مجاني كل يوم أحد',b:'شوف الدجاج',act:"go('tanoor')"}];
@@ -523,6 +538,10 @@ function row(i){
   return `<div class="it rv">${th}<div class="tx"><h4>${i.n}</h4>${i.s?`<div class="s">${i.s}</div>`:''}<div class="p">${N(i.p)}<span class="cur">${CUR}</span></div></div><div data-k="${encodeURIComponent(k)}" data-p="${i.p}">${ctl(k,i.p)}</div></div>`;
 }
 
+const BUILDCARD={
+ tray:`<button class="bld rv" onclick="openBuild('tray','trays')"><img src="img/build_tray.webp" alt="" loading="lazy"><span class="bt"><b>ابنِ صينيتك</b><small>إنت تختار القطع والتمن والمرق</small></span><i>ابنِ</i></button>`,
+ grill:`<button class="bld rv" onclick="openBuild('grill','grill')"><img src="img/build_grill.webp" alt="" loading="lazy"><span class="bt"><b>رتّب منقلتك</b><small>اختار شياشك وحدة وحدة</small></span><i>رتّب</i></button>`};
+
 function render(){
   const words=['دجاج تنور','قوزي','كباب لحم','تكة','مسكوف','كبة موصلية','دولمة','تشريب','معلاك','من ١٩٨٢'];
   const line=words.map(w=>`<span>${w}</span>`).join('');
@@ -533,7 +552,7 @@ function render(){
     const count=c.items.length+(c.pieces?c.pieces.length:0);
     return `<section class="cat" id="c-${c.id}">
       <div class="cat-h rv"><span class="no">${String(i+1).padStart(2,'0')}</span><h2>${c.name}${c.note?`<span class="note">${c.note}</span>`:''}</h2><span class="cnt">${count} أصناف</span></div>
-      <div class="grid">${c.items.map(row).join('')}</div>
+      <div class="grid">${c.build?BUILDCARD[c.build]:''}${c.items.map(row).join('')}</div>
       ${c.pieces?`<div class="pcs-t rv">للعزايم: اختار عدد القطع <small>(تختار وحدة، ودوسها مرة ثانية تنشال)</small></div><div class="pcs-sel" id="pcsSel"></div><div class="pcs">${c.pieces.map(([n,p])=>{const k=key('قوزي',n+(n<=10?' قطع':' قطعة'));return `<button class="pc rv" data-pk="${encodeURIComponent(k)}" onclick="pick('${encodeURIComponent(k)}',${p})"><span class="q"></span><div class="k">${n}</div><div class="l">${n<=10?'قطع':'قطعة'}</div><div class="pp">${N(p)}</div></button>`}).join('')}</div>`:''}
     </section>`}).join('');
   document.getElementById('fgr').innerHTML=FREE.map(f=>{const t=f.day===BDAY||!f.day;return `<div class="fd rv${f.day&&t?' today':''}"><span class="dy">${f.day&&t?'اليوم ✓ ':''}${f.d}</span><h3>${f.t}</h3><p>${f.s}</p><button type="button" onclick="${f.act}">${f.b}</button></div>`}).join('');
@@ -554,7 +573,7 @@ function refresh(){
   topCount.textContent=cnt;cCount.textContent=cnt;cTotal.textContent=N(tot)+' '+CUR;sTotal.textContent=N(tot)+' '+CUR;
   cbar.classList.toggle('show',cnt>0);document.body.classList.toggle('hascart',cnt>0);
   const es=Object.entries(cart);
-  items.innerHTML=es.length?es.map(([k,x])=>{const e=encodeURIComponent(k);return `<div class="ci"><div class="tx"><h5>${k}</h5><div class="u">${N(x.p)} × ${x.q}</div></div><div class="lt">${N(x.p*x.q)}</div><div class="stp"><button onclick="add('${e}',${x.p})">+</button><span>${x.q}</span><button onclick="sub('${e}')">−</button></div></div>`}).join(''):'<div class="empty">السلة فارغة — اختار من المنيو</div>';
+  items.innerHTML=es.length?es.map(([k,x])=>{const e=encodeURIComponent(k);return `<div class="ci${BUILT.test(k)?' built':''}"><div class="tx"><h5>${k}</h5><div class="u">${N(x.p)} × ${x.q}</div></div><div class="lt">${N(x.p*x.q)}</div><div class="stp"><button onclick="add('${e}',${x.p})">+</button><span>${x.q}</span><button onclick="sub('${e}')">−</button></div></div>`}).join(''):'<div class="empty">السلة فارغة — اختار من المنيو</div>';
   form.style.display=es.length?'grid':'none';clrBtn.style.display=es.length?'':'none';
   {const fr=allFree(es.map(([k])=>k))?es.length:es.filter(([k])=>isFree(k)).length;dnote.lastChild.textContent=!fr?'يُضاف سعر التوصيل حسب المنطقة':fr===es.length?'التوصيل مجاني لطلبك 🎉':'بعض الأكلات توصيلها مجاني، والباقي يُضاف سعر التوصيل حسب المنطقة'}
   buildWA();
@@ -644,7 +663,7 @@ const _open=openCart;openCart=function(){_open();track('view_cart',{value_iqd:ca
   try{if(sessionStorage.getItem('areesha_fish')==='1')return}catch(e){}
   function close(how){if(!pop.classList.contains('show'))return;clearInterval(t);pop.classList.remove('show');document.body.style.overflow='';try{sessionStorage.setItem('areesha_fish','1')}catch(e){}track('offer_popup_'+how,{item_name:FISH.n})}
   im.onload=()=>setTimeout(()=>{
-    if(sheet.classList.contains('show'))return;
+    if(sheet.classList.contains('show')||building())return;
     pop.classList.add('show');document.body.style.overflow='hidden';track('offer_popup_view',{item_name:FISH.n});
     let n=5;t=setInterval(()=>{n--;if(n>0)pcd.textContent=n;else close('auto')},1000);
   },900);
@@ -654,6 +673,38 @@ const _open=openCart;openCart=function(){_open();track('view_cart',{value_iqd:ca
   addEventListener('keydown',e=>{if(e.key==='Escape')close('close')});
   document.getElementById('padd').addEventListener('click',()=>{close('add');add(encodeURIComponent(key(FISH.n,FISH.s)),FISH.p)});
 })();
+// ---- Tray builder (build/index.html in a full-screen frame). Prices come from MENU above, so a price edited there changes here too ----
+const BOWL=3000; // a bowl of stew beside a built tray (HUS, 27 Dec 2026). Not sold on its own, so it is not in MENU.
+window.TRAY_MENU=(()=>{
+  const cat=id=>(MENU.find(c=>c.id===id)||{items:[]}),it=(id,n)=>cat(id).items.find(i=>i.n===n),p=(id,n)=>(it(id,n)||{}).p||0;
+  const upTo=a=>{const i=a.findIndex(x=>!x);return i<0?a:a.slice(0,i)};
+  // Pieces stop before the first count that costs more than a bigger one (9 is 186,000 and 10 is 165,000 today).
+  const pcs=Object.fromEntries(cat('quzi').pieces||[]),all=upTo([p('quzi','نفر قوزي'),...[2,3,4,5,6,7,8,9,10].map(n=>pcs[n])]);
+  const bad=all.findIndex((x,i)=>all.slice(i+1).some(y=>y<=x)),combo={};
+  [['1,1','صينية قوزي ونص دجاجة'],['2,1','صينية 2 قوزي ونص دجاجة'],['1,2','صينية قوزي ودجاجة']].forEach(([k,n])=>{if(p('trays',n))combo[k]=p('trays',n)});
+  const NAMES={kebab_l:'كباب لحم',tikka_l:'تكة لحم',kebab_c:'كباب دجاج',tikka_c:'تكة دجاج',maalak:'معلاك'},OPT=['شيش','وجبة · 2 شيش','نفر · 3 شيش'],grill={};
+  Object.entries(NAMES).forEach(([k,n])=>{const i=it('grill',n),o=Object.fromEntries((i&&i.o)||[]);if(o[OPT[1]]&&o[OPT[2]])grill[k]=OPT.map(x=>o[x]||null)});
+  return{ch:upTo([p('tanoor','نص دجاجة + تمن'),p('tanoor','صينية دجاج'),p('tanoor','دجاجة ونص')]),quzi:bad<0?all:all.slice(0,bad),jumbo:p('quzi','قوزي جامبو'),ribs:p('ribs','صينية ضلوع'),bowl:BOWL,combo,grill,
+    add(o){
+      const ls=o.grill.map(([k,z,q])=>[key(NAMES[k],OPT[z-1]),grill[k][z-1],q]);if(o.tray)ls.unshift([o.tray.n,o.tray.p,1]);
+      ls.forEach(([k,p,q])=>{if(!cart[k])cart[k]={p,q:0};cart[k].q+=q});save();refresh();
+      const items=ls.map(([k,p,q])=>({item_name:k,price:p,quantity:q})),v=ls.reduce((s,[,p,q])=>s+p*q,0);
+      track('add_to_cart',{value_iqd:v,items});track('build_add',{value_iqd:v,has_tray:o.tray?1:0,has_grill:o.grill.length?1:0});meta('AddToCart',v,items);
+      closeBuild();openCart()},
+    close(){closeBuild()}}})();
+let bframe;const building=()=>!!(bframe&&bframe.classList.contains('show'));
+function openBuild(mode,from){
+  if(building())return;TRAY_MENU.mode=mode;
+  if(!bframe){bframe=document.createElement('iframe');bframe.className='bframe';bframe.title='ابنِ صينيتك';bframe.src='build/?v=1';document.body.append(bframe)}
+  else if(bframe.contentWindow.trayMode)bframe.contentWindow.trayMode(mode);
+  bframe.classList.add('show');document.body.style.overflow='hidden';
+  if(location.hash!=='#build')history.pushState({build:1},'','#build'); // the phone's back button returns to the menu
+  track('build_open',{mode,source:from});meta('ViewContent',0,null,{content_category:'ابنِ صينيتك'});
+}
+function hideBuild(){if(!building())return;bframe.classList.remove('show');document.body.style.overflow=''}
+function closeBuild(){hideBuild();if(history.state&&history.state.build)history.back();else if(location.hash==='#build')history.replaceState(null,'',location.pathname+location.search)}
+addEventListener('popstate',()=>{if(location.hash!=='#build')hideBuild();else if(!building())openBuild('tray','link')});
+if(location.hash==='#build')openBuild('tray','link');
 const _go=go;go=function(id){_go(id);const c=MENU.find(m=>m.id===id);track('select_content',{content_type:'category',item_id:id,category:c?c.name:id});meta('ViewContent',0,null,{content_category:c?c.name:id})};
 waBtn.addEventListener('click',e=>{const pr=problems();
   if(pr){track('order_form_error',{reason:pr});return}
