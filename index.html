@@ -446,7 +446,8 @@ body.hascart .callfab{display:none}
 <script>
 const WA='9647811144842', CUR='د.ع';
 const N=v=>v.toLocaleString('en-US');
-// Prices: official "منيو سفري" images, version sent 4 Dec 2026.
+// Prices: official "منيو سفري" images, version sent 4 Dec 2026, checked again on the version sent 27 Dec 2026
+// (9 and 10 quzi pieces: the restaurant's WhatsApp answer of 27 Dec, newer than the image).
 const OFFER='صينية العائلة';
 const FISH={n:'وجبة سمك فرخ البز',s:'سمك 700 غرام مع تمن وفنكر وصلصة',p:30000};
 const MENU=[
@@ -464,12 +465,13 @@ const MENU=[
   {n:'دجاجة ونص',p:37000}]},
  {id:'quzi',name:'قوزي بالقطعة',items:[
   {n:'نفر قوزي',p:19000,img:'quzi'},
-  {n:'قوزي جامبو',p:30000,img:'quzi'}],
-  pieces:[[2,35000],[3,54000],[4,70000],[5,89000],[6,104000],[7,122000],[8,140000],[9,186000],[10,165000],[11,194000],[12,210000]]},
+  {n:'قوزي جامبو',s:'600 غرام',p:30000,img:'quzi'}],
+  pieces:[[2,35000],[3,54000],[4,70000],[5,89000],[6,104000],[7,122000],[8,140000],[9,158000],[10,169000],[11,194000],[12,210000]]},
  {id:'trays',name:'صواني قوزي',build:'tray',items:[
   {n:'صينية قوزي ونص دجاجة',p:32000},
   {n:'صينية 2 قوزي ونص دجاجة',p:51000},
-  {n:'صينية قوزي ودجاجة',p:45000}]},
+  {n:'صينية قوزي ودجاجة',p:45000},
+  {n:'صينية 2 قوزي ودجاجة',p:62000}]},
  {id:'ribs',name:'ضلوع، تشريب وخروف',items:[
   {n:'صينية ضلوع',s:'كيلو',p:35000},
   {n:'تشريب لحم غنم',p:16000},
@@ -480,7 +482,7 @@ const MENU=[
   {n:'تكة لحم',img:'grill_tikka',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000],['شيش',6000]]},
   {n:'معلاك',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000]]},
   {n:'كباب دجاج',img:'grill_chicken',o:[['نفر · 3 شيش',15000],['وجبة · 2 شيش',10000],['شيش',5000]]},
-  {n:'مشكل مشاوي',o:[['نفر · 3 شيش',14000],['وجبة · 2 شيش',14000]]},
+  {n:'مشكل مشاوي',o:[['نفر · 3 شيش',20000],['وجبة · 2 شيش',14000]]},
   {n:'دجاج مسحب',o:[['دجاجة كاملة',20000],['نص دجاجة',10000]]},
   {n:'أجنحة',o:[['وجبة',12000],['نص وجبة',7000]]}]},
  {id:'kibbeh',name:'كبة موصلية',items:[
@@ -678,10 +680,10 @@ const BOWL=3000; // a bowl of stew beside a built tray (HUS, 27 Dec 2026). Not s
 window.TRAY_MENU=(()=>{
   const cat=id=>(MENU.find(c=>c.id===id)||{items:[]}),it=(id,n)=>cat(id).items.find(i=>i.n===n),p=(id,n)=>(it(id,n)||{}).p||0;
   const upTo=a=>{const i=a.findIndex(x=>!x);return i<0?a:a.slice(0,i)};
-  // Pieces stop before the first count that costs more than a bigger one (9 is 186,000 and 10 is 165,000 today).
+  // Pieces stop before the first count that costs more than a bigger one, which can only be a typo.
   const pcs=Object.fromEntries(cat('quzi').pieces||[]),all=upTo([p('quzi','نفر قوزي'),...[2,3,4,5,6,7,8,9,10].map(n=>pcs[n])]);
   const bad=all.findIndex((x,i)=>all.slice(i+1).some(y=>y<=x)),combo={};
-  [['1,1','صينية قوزي ونص دجاجة'],['2,1','صينية 2 قوزي ونص دجاجة'],['1,2','صينية قوزي ودجاجة']].forEach(([k,n])=>{if(p('trays',n))combo[k]=p('trays',n)});
+  [['1,1','صينية قوزي ونص دجاجة'],['2,1','صينية 2 قوزي ونص دجاجة'],['1,2','صينية قوزي ودجاجة'],['2,2','صينية 2 قوزي ودجاجة']].forEach(([k,n])=>{if(p('trays',n))combo[k]=p('trays',n)});
   const NAMES={kebab_l:'كباب لحم',tikka_l:'تكة لحم',kebab_c:'كباب دجاج',tikka_c:'تكة دجاج',maalak:'معلاك'},OPT=['شيش','وجبة · 2 شيش','نفر · 3 شيش'],grill={};
   Object.entries(NAMES).forEach(([k,n])=>{const i=it('grill',n),o=Object.fromEntries((i&&i.o)||[]);if(o[OPT[1]]&&o[OPT[2]])grill[k]=OPT.map(x=>o[x]||null)});
   return{ch:upTo([p('tanoor','نص دجاجة + تمن'),p('tanoor','صينية دجاج'),p('tanoor','دجاجة ونص')]),quzi:bad<0?all:all.slice(0,bad),jumbo:p('quzi','قوزي جامبو'),ribs:p('ribs','صينية ضلوع'),bowl:BOWL,combo,grill,
@@ -695,7 +697,7 @@ window.TRAY_MENU=(()=>{
 let bframe;const building=()=>!!(bframe&&bframe.classList.contains('show'));
 function openBuild(mode,from){
   if(building())return;TRAY_MENU.mode=mode;
-  if(!bframe){bframe=document.createElement('iframe');bframe.className='bframe';bframe.title='ابنِ صينيتك';bframe.src='build/?v=1';document.body.append(bframe)}
+  if(!bframe){bframe=document.createElement('iframe');bframe.className='bframe';bframe.title='ابنِ صينيتك';bframe.src='build/?v=2';document.body.append(bframe)}
   else if(bframe.contentWindow.trayMode)bframe.contentWindow.trayMode(mode);
   bframe.classList.add('show');document.body.style.overflow='hidden';
   if(location.hash!=='#build')history.pushState({build:1},'','#build'); // the phone's back button returns to the menu

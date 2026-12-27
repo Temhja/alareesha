@@ -151,14 +151,14 @@ const stage=$('stage'), tray=$('tray'), grill=$('vGrill');
 // Inside a menu page, the page hands over its own prices and cart as window.TRAY_MENU. Alone, the page uses the list below.
 const LIVE=(()=>{try{return parent!==window&&parent.TRAY_MENU||null}catch{return null}})();
 // quzi[n-1] = price of n pieces, ch[n-1] = price of n half chickens with rice, grill = [1, 2, 3 skewers], null = not sold
-const P=LIVE||{ch:[12000,23000,37000],quzi:[19000,35000,54000,70000,89000,104000,122000,140000,158000,165000],jumbo:30000,ribs:35000,bowl:3000,
- combo:{'1,1':32000,'2,1':51000,'1,2':45000},
+const P=LIVE||{ch:[12000,23000,37000],quzi:[19000,35000,54000,70000,89000,104000,122000,140000,158000,169000],jumbo:30000,ribs:35000,bowl:3000,
+ combo:{'1,1':32000,'2,1':51000,'1,2':45000,'2,2':62000},
  grill:{kebab_l:[7000,14000,20000],tikka_l:[6000,14000,20000],kebab_c:[5000,10000,15000],tikka_c:[5000,10000,14000],maalak:[6000,14000,20000]}};
 // w = width as a share of the tray, at full size
 const TRAY=[
  {k:'half',n:'نص دجاجة',s:'تنور',img:['half'],w:.5},
  {k:'q3',n:'قوزي',s:LIVE?'نفر':'300 غرام',img:['quzi1'],w:.4,c:'small'},
- {k:'q5',n:LIVE?'قوزي جامبو':'قوزي',s:LIVE?'قطعة وحدة':'500 غرام',img:['quzi2'],w:.48},
+ {k:'q5',n:LIVE?'قوزي جامبو':'قوزي',s:'600 غرام',img:['quzi2'],w:.48},
  {k:'ribs',n:LIVE?'ضلوع':'ضلوع غنم',s:'كيلو',img:['ribs'],w:.5}].filter(t=>({half:P.ch[0],q3:P.quzi[0],q5:P.jumbo,ribs:P.ribs})[t.k]);
 const GRILL=[{k:'kebab_l',n:'كباب لحم'},{k:'tikka_l',n:'تكة لحم'},{k:'kebab_c',n:'كباب دجاج'},{k:'tikka_c',n:'تكة دجاج'},{k:'maalak',n:'معلاك'}]
  .filter(t=>P.grill[t.k]).map(t=>({...t,min:P.grill[t.k][0]?1:2,s:P.grill[t.k][0]?'':'من شيشين'}));
