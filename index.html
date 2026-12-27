@@ -686,9 +686,11 @@ window.TRAY_MENU=(()=>{
   [['1,1','صينية قوزي ونص دجاجة'],['2,1','صينية 2 قوزي ونص دجاجة'],['1,2','صينية قوزي ودجاجة'],['2,2','صينية 2 قوزي ودجاجة']].forEach(([k,n])=>{if(p('trays',n))combo[k]=p('trays',n)});
   const NAMES={kebab_l:'كباب لحم',tikka_l:'تكة لحم',kebab_c:'كباب دجاج',tikka_c:'تكة دجاج',maalak:'معلاك'},OPT=['شيش','وجبة · 2 شيش','نفر · 3 شيش'],grill={};
   Object.entries(NAMES).forEach(([k,n])=>{const i=it('grill',n),o=Object.fromEntries((i&&i.o)||[]);if(o[OPT[1]]&&o[OPT[2]])grill[k]=OPT.map(x=>o[x]||null)});
-  return{ch:upTo([p('tanoor','نص دجاجة + تمن'),p('tanoor','صينية دجاج'),p('tanoor','دجاجة ونص')]),quzi:bad<0?all:all.slice(0,bad),jumbo:p('quzi','قوزي جامبو'),ribs:p('ribs','صينية ضلوع'),bowl:BOWL,combo,grill,
+  const MIX='مشكل مشاوي',mx=Object.fromEntries((it('grill',MIX)||{}).o||[]),mix=OPT.map(x=>mx[x]||null);
+  return{ch:upTo([p('tanoor','نص دجاجة + تمن'),p('tanoor','صينية دجاج'),p('tanoor','دجاجة ونص')]),quzi:bad<0?all:all.slice(0,bad),jumbo:p('quzi','قوزي جامبو'),ribs:p('ribs','صينية ضلوع'),bowl:BOWL,combo,grill,mix,
     add(o){
-      const ls=o.grill.map(([k,z,q])=>[key(NAMES[k],OPT[z-1]),grill[k][z-1],q]);if(o.tray)ls.unshift([o.tray.n,o.tray.p,1]);
+      // one kind = its own menu line; different meats = the mixed line, with the skewers written out
+      const ls=o.grill.map(x=>[x.ks.length>1?key(MIX,OPT[x.z-1]+' ('+x.d+')'):key(NAMES[x.ks[0]],OPT[x.z-1]),x.p,1]);if(o.tray)ls.unshift([o.tray.n,o.tray.p,1]);
       ls.forEach(([k,p,q])=>{if(!cart[k])cart[k]={p,q:0};cart[k].q+=q});save();refresh();
       const items=ls.map(([k,p,q])=>({item_name:k,price:p,quantity:q})),v=ls.reduce((s,[,p,q])=>s+p*q,0);
       track('add_to_cart',{value_iqd:v,items});track('build_add',{value_iqd:v,has_tray:o.tray?1:0,has_grill:o.grill.length?1:0});meta('AddToCart',v,items);
@@ -697,7 +699,7 @@ window.TRAY_MENU=(()=>{
 let bframe;const building=()=>!!(bframe&&bframe.classList.contains('show'));
 function openBuild(mode,from){
   if(building())return;TRAY_MENU.mode=mode;
-  if(!bframe){bframe=document.createElement('iframe');bframe.className='bframe';bframe.title='ابنِ صينيتك';bframe.src='build/?v=2';document.body.append(bframe)}
+  if(!bframe){bframe=document.createElement('iframe');bframe.className='bframe';bframe.title='ابنِ صينيتك';bframe.src='build/?v=3';document.body.append(bframe)}
   else if(bframe.contentWindow.trayMode)bframe.contentWindow.trayMode(mode);
   bframe.classList.add('show');document.body.style.overflow='hidden';
   if(location.hash!=='#build')history.pushState({build:1},'','#build'); // the phone's back button returns to the menu

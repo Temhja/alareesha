@@ -150,10 +150,11 @@ const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:
 const stage=$('stage'), tray=$('tray'), grill=$('vGrill');
 // Inside a menu page, the page hands over its own prices and cart as window.TRAY_MENU. Alone, the page uses the list below.
 const LIVE=(()=>{try{return parent!==window&&parent.TRAY_MENU||null}catch{return null}})();
+// mix = 2 or 3 skewers of different meats.
 // quzi[n-1] = price of n pieces, ch[n-1] = price of n half chickens with rice, grill = [1, 2, 3 skewers], null = not sold
 const P=LIVE||{ch:[12000,23000,37000],quzi:[19000,35000,54000,70000,89000,104000,122000,140000,158000,169000],jumbo:30000,ribs:35000,bowl:3000,
  combo:{'1,1':32000,'2,1':51000,'1,2':45000,'2,2':62000},
- grill:{kebab_l:[7000,14000,20000],tikka_l:[6000,14000,20000],kebab_c:[5000,10000,15000],tikka_c:[5000,10000,14000],maalak:[6000,14000,20000]}};
+ grill:{kebab_l:[7000,14000,20000],tikka_l:[6000,14000,20000],kebab_c:[5000,10000,15000],tikka_c:[5000,10000,14000],maalak:[null,14000,20000]},mix:[null,14000,20000]};
 // w = width as a share of the tray, at full size
 const TRAY=[
  {k:'half',n:'نص دجاجة',s:'تنور',img:['half'],w:.5},
@@ -161,7 +162,7 @@ const TRAY=[
  {k:'q5',n:LIVE?'قوزي جامبو':'قوزي',s:'600 غرام',img:['quzi2'],w:.48},
  {k:'ribs',n:LIVE?'ضلوع':'ضلوع غنم',s:'كيلو',img:['ribs'],w:.5}].filter(t=>({half:P.ch[0],q3:P.quzi[0],q5:P.jumbo,ribs:P.ribs})[t.k]);
 const GRILL=[{k:'kebab_l',n:'كباب لحم'},{k:'tikka_l',n:'تكة لحم'},{k:'kebab_c',n:'كباب دجاج'},{k:'tikka_c',n:'تكة دجاج'},{k:'maalak',n:'معلاك'}]
- .filter(t=>P.grill[t.k]).map(t=>({...t,min:P.grill[t.k][0]?1:2,s:P.grill[t.k][0]?'':'من شيشين'}));
+ .filter(t=>P.grill[t.k]).map(t=>({...t,s:P.grill[t.k][0]?'':'من شيشين'}));
 // every rice has the same price
 const RICE=[
  {k:'mix',n:'مشكل',f:'تمن مشكل',img:'tray'},
@@ -186,13 +187,30 @@ const riceWords=()=>{const a=rice();return a.length>1?a.map(t=>PART[a.length]+' 
 const cnt=(l,k)=>l.filter(x=>x.k===k).length;
 
 /* prices: a combination that the menu lists takes its listed price, any other is the sum of listed items */
-// n skewers as menu portions: [skewers in the portion, how many of it]
-function packs(k,n){
- let a=Math.floor(n/3),two=n%3===2?1:0,one=n%3===1?1:0;
- if(one&&!P.grill[k][0]){a--;two=2;one=0}
- return [[3,a],[2,two],[1,one]].filter(x=>x[1]>0);
+// The skewers as menu portions: threes, then a two, then a single. Meat skewers share one portion whatever their type
+// (any 2 = 14,000, any 3 = 20,000). Chicken stays by itself.
+const MEAT=['kebab_l','tikka_l','maalak'], many=(n,v)=>Array(n).fill(v);
+function portions(){
+ const c={},out=[],one=k=>P.grill[k]?.[0];
+ GRILL.forEach(t=>{c[t.k]=cnt(S.grill,t.k)});
+ const split=ks=>{
+  const n=ks.reduce((a,k)=>a+c[k],0);let a=Math.floor(n/3),two=n%3===2?1:0;
+  if(n%3===1){
+   const k=ks.filter(k=>c[k]&&one(k)).sort((x,y)=>one(x)-one(y))[0];
+   if(k){c[k]--;out.push({z:1,ks:{[k]:1},p:one(k)})}else if(a){a--;two=2}else return;
+  }
+  for(const z of [...many(a,3),...many(two,2)]){
+   const o=[...ks].sort((x,y)=>c[y]-c[x]),got={};let left=z;
+   for(const k of o){const t=Math.min(left,c[k]);if(t){got[k]=t;c[k]-=t;left-=t}}
+   const g=Object.keys(got);out.push({z,ks:got,p:(g.length>1?P.mix:P.grill[g[0]])[z-1]});
+  }
+ };
+ split(MEAT.filter(k=>k in c));GRILL.filter(t=>!MEAT.includes(t.k)).forEach(t=>split([t.k]));
+ return out;
 }
-const grillSum=()=>GRILL.reduce((a,t)=>{const n=cnt(S.grill,t.k);return a+(n?packs(t.k,n).reduce((b,[z,c])=>b+P.grill[t.k][z-1]*c,0):0)},0);
+// one skewer that is not sold alone, with no other meat skewer beside it
+const lone=()=>{const m=S.grill.filter(p=>MEAT.includes(p.k));return m.length===1&&!P.grill[m[0].k][0]};
+const grillSum=()=>portions().reduce((a,x)=>a+x.p,0);
 const traySum=()=>meats()+S.stew.length*P.bowl;
 const total=()=>LIVE?traySum()+grillSum():S.mode==='grill'?grillSum():traySum();
 const chicken=h=>h?P.ch[h-1]??Math.min(...P.ch.map((p,i)=>p+chicken(h-i-1))):0;
@@ -213,11 +231,12 @@ function meatWords(){
  if(r)o.push(cn(r,'كيلو ضلوع','كيلوين ضلوع','كيلو ضلوع'));if(h)o.push(CHN[h]);return o;
 }
 const stewWords=()=>STEW.filter(t=>cnt(S.stew,t.k)).map(t=>cn(cnt(S.stew,t.k),'كاسة','كاستين','كاسات')+' '+t.n);
-const grillWords=()=>GRILL.filter(t=>cnt(S.grill,t.k)).map(t=>cn(cnt(S.grill,t.k),'شيش','شيشين','شياش')+' '+t.n);
+const skewers=c=>GRILL.filter(t=>c[t.k]).map(t=>cn(c[t.k],'شيش','شيشين','شياش')+' '+t.n);
+const grillWords=()=>skewers(Object.fromEntries(GRILL.map(t=>[t.k,cnt(S.grill,t.k)])));
 const words=()=>{const t=[...meatWords(),...stewWords()],k=grillWords();return(S.mode==='tray'?[...t,...(LIVE?k:[])]:[...k,...(LIVE?t:[])]).join(' + ')};
 // what the menu page puts in its cart
 const order=()=>({tray:S.tray.length?{n:`صينيتك ${cm()} سم: ${meatWords().join(' + ')}، ${S.rice.length>1?'التمن: ':''}${riceWords()}${S.stew.length?'، المرق: '+stewWords().join(' + '):''}`,p:traySum()}:null,
- grill:GRILL.flatMap(t=>{const n=cnt(S.grill,t.k);return n?packs(t.k,n).map(([z,c])=>[t.k,z,c]):[]})});
+ grill:portions().map(x=>({z:x.z,ks:Object.keys(x.ks),p:x.p,d:skewers(x.ks).join(' + ')}))});
 
 /* layout */
 const RING={1:[[0,0,0]],2:[[-.2,-.06,-8],[.2,.07,14]],3:[[0,-.2,0],[-.21,.13,-10],[.21,.14,16]],4:[[-.19,-.19,0],[.19,-.18,20],[-.19,.19,-14],[.19,.19,8]]};
@@ -247,13 +266,11 @@ function make(p){
  ({tray,stew:$('vTray'),grill})[kd].append(e);els.set(p.id,e);e.addEventListener('pointerdown',v=>grab(v,p,e));return e;
 }
 function add(k,at){
- const kd=kind(k),l=S[kd],two=kd==='grill'&&def(k).min>1&&!cnt(l,k);
+ const kd=kind(k),l=S[kd];
  if(k==='q3'&&cnt(l,k)>=P.quzi.length){say('أكثر من '+P.quzi.length+' قطع قوزي؟ '+(LIVE?'تلگاها بقسم القوزي بالمنيو':'هذا أكثر شي'));return}
- if(l.length+(two?1:0)>={tray:MAXT,stew:MAXB,grill:MAXG}[kd]){say({tray:'الصينية امتلت',stew:'6 كاسات أكثر شي',grill:'المنقلة امتلت'}[kd]);return}
+ if(l.length>={tray:MAXT,stew:MAXB,grill:MAXG}[kd]){say({tray:'الصينية امتلت',stew:'6 كاسات أكثر شي',grill:'المنقلة امتلت'}[kd]);return}
  const was=cm(),p={id:S.id++,k};if(at)Object.assign(p,at);l.push(p);
- if(two){l.push({id:S.id++,k});make(l.at(-1))}
  const e=make(p);layout();land(e,!!at,kd);ui();
- if(two)say(def(k).n+' يبدي من شيشين');
  if(cm()>was)say('كبرنا الصينية إلى '+cm()+' سم');
 }
 function land(e,near,kd){
@@ -269,11 +286,9 @@ function land(e,near,kd){
  },calm?0:near?230:350);
 }
 function drop(id){
- const one=S.grill.find(p=>p.id===id),mate=one&&def(one.k).min>1&&cnt(S.grill,one.k)===2?S.grill.find(p=>p.k===one.k&&p.id!==id):null;
  for(const l of [S.tray,S.stew,S.grill]){const i=l.findIndex(p=>p.id===id);if(i>-1)l.splice(i,1)}
  const e=els.get(id);els.delete(id);
  if(e){e.style.pointerEvents='none';if(calm)e.remove();else e.animate([{opacity:1,scale:1},{opacity:0,scale:.7}],{duration:220}).onfinish=()=>e.remove()}
- if(mate)return drop(mate.id);
  layout();ui();
 }
 // one full tray of rice; every further type is the same tray, masked to its slice with a soft edge
@@ -321,10 +336,10 @@ function ui(){
  document.querySelectorAll('.one').forEach(e=>{const v=e.dataset.v,on=S.rice.includes(v)||+v===c,q=e.querySelector('.qt');q.hidden=!on||!!+v||S.rice.length<2;q.textContent=PART[S.rice.length];e.classList.toggle('on',on);e.classList.toggle('no',+v<need);e.firstElementChild.setAttribute('aria-pressed',on);if(+v)e.querySelector('img').src=`img/${rice()[0].img}_t.webp`});
  for(const [b,on] of [[$('tTray'),isT],[$('tGrill'),!isT]]){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
  document.querySelectorAll('.item').forEach(e=>{const n=cnt(S.stew,e.dataset.k)+cnt(S.tray,e.dataset.k)+cnt(S.grill,e.dataset.k);e.classList.toggle('has',n>0);e.querySelector('.qt').hidden=e.querySelector('.mn').hidden=!n;e.querySelector('.qt').textContent=n});
- const n=list().length,bare=LIVE&&S.stew.length&&!S.tray.length,split=isT&&S.sub==='sRice'&&S.rice.length===1;
- $('go').disabled=LIVE?bare||!(S.tray.length+S.grill.length):!n;$('clear').disabled=!n;$('hint').classList.toggle('gone',n>0&&!split);
+ const n=list().length,bare=isT&&LIVE&&S.stew.length&&!S.tray.length?'ضيف قطعة للصينية ويّا المرق':(LIVE||!isT)&&lone()?'ضيف شيش لحم ثاني':LIVE&&S.stew.length&&!S.tray.length?'ضيف قطعة للصينية ويّا المرق':'',split=isT&&S.sub==='sRice'&&S.rice.length===1;
+ $('go').disabled=!!bare||(LIVE?!(S.tray.length+S.grill.length):!n);$('clear').disabled=!n;$('hint').classList.toggle('gone',n>0&&!split);
  $('hintT').textContent=isT?{sTray:'دوس على القطعة أو اسحبها للصينية',sRice:S.own?'دوس على نوع ثاني حتى تقسم الصينية':'اختار نوع، أو لحد 4 أنواع بصينية وحدة',sStew:'اختار المرق اللي تريده بصف الصينية',sSize:'اختار قياس الصينية'}[S.sub]:'دوس على الشيش أو اسحبه للمنقلة';
- $('what').textContent=bare?'ضيف قطعة للصينية ويّا المرق':words()||(isT?riceWords()+'، صينية '+c+' سم':'المنقلة جاهزة');
+ $('what').textContent=bare||words()||(isT?riceWords()+'، صينية '+c+' سم':'المنقلة جاهزة');
  roll(total());$('tot').style.display=S.price?'':'none';
 }
 let rollR;
