@@ -712,7 +712,8 @@ function openBuild(mode,from){
   else if(bframe.contentWindow.trayMode)bframe.contentWindow.trayMode(mode);
   bframe.classList.add('show');document.body.style.overflow='hidden';
   if(location.hash!=='#build')history.pushState({build:1},'','#build'); // the phone's back button returns to the menu
-  track('build_open',{mode,source:from});meta('ViewContent',0,null,{content_category:'ابنِ صينيتك'});
+  track('build_open',{mode,source:from});try{if(window.clarity)clarity('event','build_open_'+from)}catch(e){} // Clarity events carry no details, so the source is in the name
+  meta('ViewContent',0,null,{content_category:'ابنِ صينيتك'});
 }
 function hideBuild(){if(!building())return;bframe.classList.remove('show');document.body.style.overflow=''}
 function closeBuild(){hideBuild();if(history.state&&history.state.build)history.back();else if(location.hash==='#build')history.replaceState(null,'',location.pathname+location.search)}
